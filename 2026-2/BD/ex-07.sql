@@ -17,9 +17,9 @@ CREATE TABLE animal_feroz (
     registros INT NOT NULL
 );
 
--- 2) Criar um trigger para antes de inserir um animal
---    verificar se o nivel_feroz está entre 1 e 5.
---    Se sim ok, senão exibir mensagem erro
+-- 2) Criar um trigger para antes de inserir um animal verificar se
+-- o nivel_feroz está entre 1 e 5. Se sim ok, senão exibir mensagem
+-- erro
 
 DELIMITER //
 
@@ -33,10 +33,9 @@ BEGIN
     END IF;
 END//
 
--- 3) Criar um trigger para depois de inserir um animal
---    verificar se o nivel_feroz for 4 ou 5 deve cadastrar
---    esse animal na tabela animal_feroz e atribuir 1 para
---    registros
+-- 3) Criar um trigger para depois de inserir um animal verificar
+-- se o nivel_feroz for 4 ou 5 deve cadastrar esse animal na tabela
+-- animal_feroz e atribuir 1 para registros
 
 CREATE TRIGGER trg_animal_ai_feroz
 AFTER INSERT ON animal
@@ -50,8 +49,7 @@ END//
 
 DELIMITER ;
 
--- 4) Criar 6 animais (5 com sucesso e 1 com nivel_feroz
---    inválido)
+-- 4) Criar 6 animais (5 com sucesso e 1 com nivel_feroz inválido)
 
 INSERT INTO animal (especie, nivel_feroz, herbivoro_carnivoro) VALUES
 ('Coelho', 1, 'H'),
@@ -60,14 +58,11 @@ INSERT INTO animal (especie, nivel_feroz, herbivoro_carnivoro) VALUES
 ('Tubarão', 4, 'C'),
 ('Leão', 5, 'C');
 
--- O 6º animal tem nivel_feroz = 6 (inválido), o trigger do
--- item 2 bloqueia a inserção
 INSERT INTO animal (especie, nivel_feroz, herbivoro_carnivoro)
 VALUES ('Cachorro', 6, 'C');
 
--- 5) Criar um trigger para antes de atualizar um animal
---    verificar se está mudando a espécie. Se sim, não
---    deixar atualizar
+-- 5) Criar um trigger para antes de atualizar um animal verificar
+-- se está mudando a espécie. Se sim, não deixar atualizar
 
 DELIMITER //
 
@@ -81,16 +76,15 @@ BEGIN
     END IF;
 END//
 
--- 6) Atualizar um animal e mudar a espécie dele para
---    "espécie inválida" (o trigger do item 5 bloqueia)
+DELIMITER ;
+
+-- 6) Atualizar um animal e mudar a espécie dele para "espécie
+-- inválida"
 
 UPDATE animal SET especie = 'espécie inválida' WHERE id = 1;
 
-DELIMITER ;
-
 -- 7) Criar um trigger para depois de atualizar um animal
---    incrementar o valor de registros daquele animal se
---    for feroz
+-- incrementar o valor de registros daquele animal se for feroz
 
 DELIMITER //
 
@@ -107,19 +101,13 @@ END//
 
 DELIMITER ;
 
--- 8) Atualizar 1 animal feroz e atualizar 1 animal que não
---    é feroz
+-- 8) Atualizar 1 animal feroz e atualizar 1 animal que não é feroz
 
--- Leão (nivel_feroz 5, feroz): continua feroz, incrementa
--- registros na tabela animal_feroz
 UPDATE animal SET nivel_feroz = 4 WHERE id = 5;
-
--- Gato (nivel_feroz 2, não feroz): não altera a tabela
--- animal_feroz
 UPDATE animal SET nivel_feroz = 3 WHERE id = 2;
 
--- 9) Criar um trigger para antes de deletar um animal
---    verificar se é herbívoro e não permitir
+-- 9) Criar um trigger para antes de deletar um animal verificar se
+-- é herbívoro e não permitir
 
 DELIMITER //
 
@@ -133,13 +121,16 @@ BEGIN
     END IF;
 END//
 
--- 10) Apagar um animal herbívoro (Coelho, id 1: o trigger
---     do item 9 bloqueia)
+DELIMITER ;
+
+-- 10) Apagar um animal herbívoro
 
 DELETE FROM animal WHERE id = 1;
 
--- 11) Criar um trigger para depois de deletar um animal
---     apagar ele da tabela animal_feroz
+-- 11) Criar um trigger para depois de deletar um animal apagar ele
+-- da tabela animal_feroz
+
+DELIMITER //
 
 CREATE TRIGGER trg_animal_ad_feroz
 AFTER DELETE ON animal
@@ -151,15 +142,12 @@ END//
 DELIMITER ;
 
 -- 12) Apagar um animal que o nivel_feroz é 4 ou 5
---     (Tubarão, id 4: é carnívoro, o delete é permitido e
---     o trigger do item 11 remove da animal_feroz)
 
 DELETE FROM animal WHERE id = 4;
 
--- 13) Criar uma função que recebe como parâmetro a espécie
---     do animal e retorna "Animal feroz!" ou "Animal não é
---     muito feroz!" dependendo se ele existe ou não na
---     tabela animal_feroz
+-- 13) Criar uma função que recebe como parâmetro a espécie do
+-- animal e retorna "Animal feroz!" ou "Animal não é muito feroz!"
+-- dependendo se ele existe ou não na tabela animal_feroz
 
 DELIMITER //
 
@@ -182,8 +170,10 @@ BEGIN
     END IF;
 END//
 
--- 14) Buscar todas as informações de todos os animais e
---     também chamar a função para falar se é ou não feroz
+DELIMITER ;
+
+-- 14) Buscar todas as informações de todos os animais e também
+-- chamar a função para falar se é ou não feroz
 
 SELECT
     a.id,
@@ -193,11 +183,9 @@ SELECT
     eh_feroz(a.especie) AS situacao
 FROM animal a;
 
-DELIMITER ;
-
--- 15) Criar uma função que recebe como parâmetro a letra
---     inicial de herbívoro ou carnívoro e retorna o texto
---     "Herbívoro" ou "Carnívoro" conforme a entrada
+-- 15) Criar uma função que recebe como parâmetro a letra inicial de
+-- herbívoro ou carnívoro e retorna o texto "Herbívoro" ou
+-- "Carnívoro" conforme a entrada
 
 DELIMITER //
 
@@ -218,8 +206,10 @@ BEGIN
     RETURN v_tipo;
 END//
 
--- 16) Buscar a espécie e chamar a função que fala se é
---     Herbívoro ou Carnívoro
+DELIMITER ;
+
+-- 16) Buscar a espécie e chamar a função que fala se é Herbívoro
+-- ou Carnívoro
 
 SELECT
     a.especie,
