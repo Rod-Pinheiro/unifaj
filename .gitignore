@@ -1,4 +1,29 @@
+# Compiled objects and executables
 /**/**/*.out
-/**/**/*.txt
+/**/**/*.o
+/**/**/*.obj
+/**/**/*.exe
+/**/**/a.out
+
+# Extensionless compiled binaries (globs can't tell these from sources)
+/2026-2/estrutura-de-dados/maior_vet_rec
+/2026-2/estrutura-de-dados/pilha_struct
+/2026-2/estrutura-de-dados/pot_rec
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Maven / Java build output
+target/
+*.class
+
+# H2 embedded databases
+*.mv.db
+*.trace.db
+
+# Editors and tooling
 .vscode/
 .opencode
+
+/**/**/*.txt
