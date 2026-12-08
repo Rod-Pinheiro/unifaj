@@ -1,0 +1,171 @@
+@startuml Questao1_Modelagem
+!pragma layout elk
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam class {
+  BackgroundColor #FDFDFD
+  BorderColor #333333
+  ArrowColor #333333
+}
+hide empty members
+
+title Questão 1 - Diagrama de Classes UML\nProjetos, Gerentes, Setores, Relatórios, Controllers, DAOs e Páginas HTML
+
+package "Negócio (Modelo)" <<Folder>> {
+
+  abstract class Pessoa {
+    - id: int
+    - nome: String
+    - email: String
+    + getNome(): String
+    + getEmail(): String
+  }
+
+  class GerenteProjeto extends Pessoa {
+    - portfolio: String
+    + gerenciarProjetos(): List<Projeto>
+  }
+
+  class GerenteFuncional extends Pessoa {
+    - cargo: String
+    + alocarColaborador(c: Colaborador): void
+    + receberNotificacao(msg: String): void
+  }
+
+  class Colaborador extends Pessoa {
+    - matricula: String
+    - horasDisponiveis: int
+  }
+
+  class Setor {
+    - id: int
+    - nome: String
+    - descricao: String
+  }
+
+  class Projeto {
+    - id: int
+    - nome: String
+    - dataInicio: LocalDate
+    - estado: EstadoProjeto
+    + iniciar(): void
+    + finalizar(): void
+    + cancelar(): void
+    + isAtivo(): boolean
+    + isFinalizado(): boolean
+  }
+
+  enum EstadoProjeto {
+    NAO_INICIADO
+    ATIVO
+    CANCELADO
+    FINALIZADO
+  }
+
+  class Alocacao {
+    - id: int
+    - horasSemanais: int
+    - dataAlocacao: LocalDate
+  }
+
+  abstract class Relatorio {
+    - titulo: String
+    - dataGeracao: LocalDate
+    + gerar(): String
+  }
+
+  class RelatorioProjetos extends Relatorio {
+    - totalProjetos: int
+    + consolidar(projetos: List<Projeto>): String
+  }
+}
+
+package "Controle" <<Folder>> {
+  class ProjetoController {
+    - dao: ProjetoDao
+    + listar(): List<Projeto>
+    + obter(id: int): Projeto
+    + incluir(p: Projeto): Projeto
+    + atualizar(id: int, p: Projeto): Projeto
+    + atualizarEstado(id: int, estado: EstadoProjeto): Projeto
+    + excluir(id: int): void
+  }
+
+  class GerenteFuncionalController {
+    - dao: GerenteFuncionalDao
+    + listar(): List<GerenteFuncional>
+    + obter(id: int): GerenteFuncional
+    + incluir(gf: GerenteFuncional): GerenteFuncional
+    + atualizar(id: int, gf: GerenteFuncional): GerenteFuncional
+    + excluir(id: int): void
+  }
+}
+
+package "Persistência (DAO)" <<Folder>> {
+  class ProjetoDao {
+    + incluir(p: Projeto): Projeto
+    + listar(): List<Projeto>
+    + obter(id: int): Projeto
+    + atualizar(id: int, p: Projeto): Projeto
+    + atualizarEstado(id: int, estado: EstadoProjeto): Projeto
+    + excluir(id: int): void
+  }
+
+  class GerenteFuncionalDao {
+    + incluir(gf: GerenteFuncional): GerenteFuncional
+    + listar(): List<GerenteFuncional>
+    + obter(id: int): GerenteFuncional
+    + atualizar(id: int, gf: GerenteFuncional): GerenteFuncional
+    + excluir(id: int): void
+  }
+}
+
+package "Visão (Páginas HTML)" <<Folder>> {
+  class "projetos.html" as PaginaProjetos {
+    + listarProjetos(): void
+    + finalizarProjeto(id: int): void
+  }
+
+  class "cadastro.html" as PaginaCadastro {
+    + carregarGerentes(): void
+    + incluirProjeto(): void
+  }
+
+  class "finalizar.html" as PaginaFinalizar {
+    + carregarProjetos(): void
+    + finalizarProjeto(): void
+  }
+}
+
+' ---------- Herança ----------
+Pessoa <|-- GerenteProjeto
+Pessoa <|-- GerenteFuncional
+Pessoa <|-- Colaborador
+Relatorio <|-- RelatorioProjetos
+
+' ---------- Associações de negócio com cardinalidade ----------
+Setor "1" -- "0..*" GerenteFuncional : responde por >
+Setor "1" -- "0..*" Colaborador : lota >
+Projeto "0..*" -- "1" GerenteProjeto : GP >
+Projeto "0..*" -- "1" GerenteFuncional : GF >
+Projeto "1" *-- "0..*" Alocacao : possui >
+Colaborador "1" -- "0..*" Alocacao : participa >
+Projeto "1" --> "1" EstadoProjeto : estado >
+RelatorioProjetos "1" --> "1..*" Projeto : consolida >
+
+' ---------- Páginas HTML -> Controllers ----------
+PaginaProjetos ..> ProjetoController : <<usa fetch>>
+PaginaCadastro ..> ProjetoController : <<usa fetch>>
+PaginaFinalizar ..> ProjetoController : <<usa fetch>>
+
+' ---------- Controllers -> DAOs ----------
+ProjetoController --> ProjetoDao : <<usa>>
+GerenteFuncionalController --> GerenteFuncionalDao : <<usa>>
+
+' ---------- DAOs -> Entidades ----------
+ProjetoDao ..> Projeto : <<persiste>>
+GerenteFuncionalDao ..> GerenteFuncional : <<persiste>>
+
+@enduml

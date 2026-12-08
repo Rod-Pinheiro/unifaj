@@ -1,0 +1,5 @@
+id,nome,gp,gf,dataInicio,estado
+1,Portal do Cliente,Ana Souza,Carlos Lima,2026-02-01,ATIVO
+2,App Mobile,Ana Souza,Marina Alves,2026-03-10,NAO_INICIADO
+3,Migração ERP,Bruno Costa,Carlos Lima,2026-01-15,ATIVO
+4,Data Warehouse,Bruno Costa,Marina Alves,2025-11-20,FINALIZADO

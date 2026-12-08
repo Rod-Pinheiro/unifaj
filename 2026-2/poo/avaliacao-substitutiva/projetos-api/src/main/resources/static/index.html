@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Projetos - Início</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <a class="marca" href="/index.html">Gestão de Projetos</a>
+      <nav class="menu">
+        <a class="ativo" href="/index.html">Início</a>
+        <a href="/projetos.html">Listar projetos</a>
+        <a href="/cadastro.html">Novo projeto</a>
+        <a href="/finalizar.html">Finalizar projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Projetos da organização</h1>
+    <p class="subtitulo">
+      Interface HTML com <code>fetch</code> consumindo a API REST de Projeto (Questão 5).
+    </p>
+
+    <div class="grid">
+      <a class="cartao" href="/projetos.html">
+        <strong>Listar todos os projetos</strong>
+        <span>Consulta <code>GET /projeto</code> e exibe nome, GP, GF, data de início e estado.</span>
+      </a>
+      <a class="cartao" href="/cadastro.html">
+        <strong>Incluir novo projeto</strong>
+        <span>Envia <code>POST /projeto</code> marcando automaticamente o estado como “Não iniciado”.</span>
+      </a>
+      <a class="cartao" href="/finalizar.html">
+        <strong>Finalizar projeto</strong>
+        <span>Envia <code>PATCH /projeto/{id}/estado</code> com o estado <code>FINALIZADO</code>.</span>
+      </a>
+    </div>
+
+    <div class="card" style="margin-top: 1.25rem;">
+      <h2>Como executar</h2>
+      <p class="dica">
+        Inicie a aplicação com <code>mvn spring-boot:run</code>
+        e abra <code>http://localhost:8080/</code>. O banco H2 em memória é criado automaticamente
+        por <code>schema.sql</code> e populado por <code>data.sql</code>.
+      </p>
+      <p class="dica">
+        Console do H2: <code>http://localhost:8080/h2-console</code> — JDBC URL
+        <code>jdbc:h2:mem:projetosdb</code>, usuário <code>sa</code>, senha vazia.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    Avaliação Substitutiva — OO e Desenvolvimento de Aplicativos — 2026
+  </footer>
+</body>
+</html>

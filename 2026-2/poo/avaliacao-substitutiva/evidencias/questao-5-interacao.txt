@@ -1,0 +1,12 @@
+CADASTRO: Projeto #101 — Integração CRM cadastrado com estado Não iniciado.
+LINHA NOVA: 101 Integração CRM Ana Souza Marina Alves 01/08/2026 Não iniciado Finalizar
+FINALIZAR (lista): Projeto #101 — Integração CRM marcado como Finalizado.
+LINHA FINALIZADA: 101 Integração CRM Ana Souza Marina Alves 01/08/2026 Finalizado —
+DETALHES #1: GP: Ana Souza | GF: Carlos Lima | Início: 01/02/2026 | Estado atual: Ativo
+FINALIZAR (página): Projeto #1 — Portal do Cliente agora está Finalizado.
+LISTA FINAL:
+ - 1 Portal do Cliente Ana Souza Carlos Lima 01/02/2026 Finalizado —
+ - 2 App Mobile Ana Souza Marina Alves 10/03/2026 Não iniciado Finalizar
+ - 3 Migração ERP Bruno Costa Carlos Lima 15/01/2026 Ativo Finalizar
+ - 4 Data Warehouse Bruno Costa Marina Alves 20/11/2025 Finalizado —
+ - 101 Integração CRM Ana Souza Marina Alves 01/08/2026 Finalizado —

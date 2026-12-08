@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos - Novo projeto</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <a class="marca" href="/index.html">Gestão de Projetos</a>
+      <nav class="menu">
+        <a href="/index.html">Início</a>
+        <a href="/projetos.html">Listar projetos</a>
+        <a class="ativo" href="/cadastro.html">Novo projeto</a>
+        <a href="/finalizar.html">Finalizar projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Incluir novo projeto</h1>
+    <p class="subtitulo">
+      O projeto é enviado por <code>POST /projeto</code> e cadastrado como
+      <strong>Não iniciado</strong>.
+    </p>
+
+    <div id="mensagem" class="mensagem"></div>
+
+    <div class="card">
+      <form id="form-projeto" novalidate>
+        <div class="campo">
+          <label for="nome">Nome do projeto *</label>
+          <input id="nome" name="nome" type="text" maxlength="120" required
+                 placeholder="Ex.: Portal do Cliente">
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="gp">Gerente de projeto (GP) *</label>
+            <select id="gp" name="gp" required>
+              <option value="">Carregando...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="gf">Gerente funcional (GF) *</label>
+            <select id="gf" name="gf" required>
+              <option value="">Carregando...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="dataInicio">Data de início *</label>
+            <input id="dataInicio" name="dataInicio" type="date" required>
+          </div>
+          <div class="campo">
+            <label>Estado inicial</label>
+            <div class="estado-fixo">
+              <span class="badge nao-iniciado">Não iniciado</span>
+              <span class="dica">definido automaticamente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="acoes">
+          <button type="submit" id="btn-salvar">Cadastrar projeto</button>
+          <a class="botao secundario" href="/projetos.html">Ver lista</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Avaliação Substitutiva — OO e Desenvolvimento de Aplicativos — 2026
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const mensagem = document.getElementById("mensagem");
+    const form = document.getElementById("form-projeto");
+    const selectGp = document.getElementById("gp");
+    const selectGf = document.getElementById("gf");
+    const campoData = document.getElementById("dataInicio");
+
+    campoData.value = new Date().toISOString().slice(0, 10);
+
+    async function carregarGerentes() {
+      try {
+        const [gerentesProjeto, gerentesFuncionais] = await Promise.all([
+          API.listarGerentesProjeto(),
+          API.listarGerentesFuncionais()
+        ]);
+
+        selectGp.innerHTML = '<option value="">Selecione o GP...</option>' +
+          gerentesProjeto.map((gp) =>
+            `<option value="${gp.id}">${API.escaparHtml(gp.nome)} — ${API.escaparHtml(gp.portfolio ?? "")}</option>`
+          ).join("");
+
+        selectGf.innerHTML = '<option value="">Selecione o GF...</option>' +
+          gerentesFuncionais.map((gf) =>
+            `<option value="${gf.id}">${API.escaparHtml(gf.nome)} — ${API.escaparHtml(gf.setor?.nome ?? "")}</option>`
+          ).join("");
+      } catch (erro) {
+        API.mostrarMensagem(mensagem, "Falha ao carregar os gerentes: " + erro.message, "erro");
+      }
+    }
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      mensagem.className = "mensagem";
+
+      const nome = document.getElementById("nome").value.trim();
+      const gpId = Number(selectGp.value);
+      const gfId = Number(selectGf.value);
+      const dataInicio = campoData.value;
+
+      if (!nome || !gpId || !gfId || !dataInicio) {
+        API.mostrarMensagem(mensagem, "Preencha nome, GP, GF e data de início.", "erro");
+        return;
+      }
+
+      const botao = document.getElementById("btn-salvar");
+      botao.disabled = true;
+      try {
+        const projeto = await API.incluirProjeto({
+          nome,
+          gp: { id: gpId },
+          gf: { id: gfId },
+          dataInicio,
+          estado: "NAO_INICIADO"
+        });
+        API.mostrarMensagem(
+          mensagem,
+          `Projeto #${projeto.id} — ${projeto.nome} cadastrado com estado ${API.rotuloEstado(projeto.estado)}.`,
+          "sucesso"
+        );
+        form.reset();
+        campoData.value = new Date().toISOString().slice(0, 10);
+      } catch (erro) {
+        API.mostrarMensagem(mensagem, erro.message, "erro");
+      } finally {
+        botao.disabled = false;
+      }
+    });
+
+    carregarGerentes();
+  </script>
+</body>
+</html>

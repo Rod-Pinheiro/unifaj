@@ -1,0 +1,16 @@
+# Build
+target/
+*.class
+
+# Banco H2 em arquivo (não usado: o projeto usa H2 em memória)
+dados/
+*.mv.db
+*.trace.db
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Evidências em texto precisam ser versionadas apesar da regra global /**/**/*.txt
+!evidencias/*.txt

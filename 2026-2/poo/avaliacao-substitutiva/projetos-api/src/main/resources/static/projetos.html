@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos - Listagem</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <a class="marca" href="/index.html">Gestão de Projetos</a>
+      <nav class="menu">
+        <a href="/index.html">Início</a>
+        <a class="ativo" href="/projetos.html">Listar projetos</a>
+        <a href="/cadastro.html">Novo projeto</a>
+        <a href="/finalizar.html">Finalizar projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Projetos cadastrados</h1>
+    <p class="subtitulo">Dados obtidos de <code>GET /projeto</code> via <code>fetch</code>.</p>
+
+    <div id="mensagem" class="mensagem"></div>
+
+    <div class="card">
+      <div class="acoes" style="justify-content: space-between; margin-bottom: 0.75rem;">
+        <h2 style="margin: 0;">Lista de projetos</h2>
+        <button type="button" id="btn-atualizar" class="secundario">Atualizar lista</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>GP</th>
+              <th>GF</th>
+              <th>Início</th>
+              <th>Estado</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela">
+            <tr><td colspan="7" class="vazio">Carregando projetos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Avaliação Substitutiva — OO e Desenvolvimento de Aplicativos — 2026
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const corpo = document.getElementById("corpo-tabela");
+    const mensagem = document.getElementById("mensagem");
+    const btnAtualizar = document.getElementById("btn-atualizar");
+
+    async function carregarProjetos() {
+      corpo.innerHTML = '<tr><td colspan="7" class="vazio">Carregando projetos...</td></tr>';
+      try {
+        const projetos = await API.listarProjetos();
+        if (!projetos.length) {
+          corpo.innerHTML = '<tr><td colspan="7" class="vazio">Nenhum projeto cadastrado.</td></tr>';
+          return;
+        }
+        corpo.innerHTML = projetos.map((projeto) => {
+          const podeFinalizar =
+            projeto.estado !== "FINALIZADO" && projeto.estado !== "CANCELADO";
+          const acao = podeFinalizar
+            ? `<button type="button" class="secundario" data-finalizar="${projeto.id}">Finalizar</button>`
+            : '<span class="dica">—</span>';
+
+          return `
+            <tr>
+              <td>${projeto.id}</td>
+              <td>${API.escaparHtml(projeto.nome)}</td>
+              <td>${API.escaparHtml(projeto.gp?.nome ?? "-")}</td>
+              <td>${API.escaparHtml(projeto.gf?.nome ?? "-")}</td>
+              <td>${API.formatarData(projeto.dataInicio)}</td>
+              <td><span class="badge ${API.classeEstado(projeto.estado)}">${API.rotuloEstado(projeto.estado)}</span></td>
+              <td>${acao}</td>
+            </tr>`;
+        }).join("");
+
+        corpo.querySelectorAll("[data-finalizar]").forEach((botao) => {
+          botao.addEventListener("click", () => finalizar(Number(botao.dataset.finalizar), botao));
+        });
+      } catch (erro) {
+        corpo.innerHTML = '<tr><td colspan="7" class="vazio">Falha ao carregar os projetos.</td></tr>';
+        API.mostrarMensagem(mensagem, erro.message, "erro");
+      }
+    }
+
+    async function finalizar(id, botao) {
+      botao.disabled = true;
+      try {
+        const projeto = await API.finalizarProjeto(id);
+        API.mostrarMensagem(
+          mensagem,
+          `Projeto #${projeto.id} — ${projeto.nome} marcado como ${API.rotuloEstado(projeto.estado)}.`,
+          "sucesso"
+        );
+        await carregarProjetos();
+      } catch (erro) {
+        botao.disabled = false;
+        API.mostrarMensagem(mensagem, erro.message, "erro");
+      }
+    }
+
+    btnAtualizar.addEventListener("click", carregarProjetos);
+    carregarProjetos();
+  </script>
+</body>
+</html>

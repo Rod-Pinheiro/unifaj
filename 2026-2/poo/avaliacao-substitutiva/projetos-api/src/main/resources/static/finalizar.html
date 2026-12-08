@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos - Finalizar</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <a class="marca" href="/index.html">Gestão de Projetos</a>
+      <nav class="menu">
+        <a href="/index.html">Início</a>
+        <a href="/projetos.html">Listar projetos</a>
+        <a href="/cadastro.html">Novo projeto</a>
+        <a class="ativo" href="/finalizar.html">Finalizar projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Finalizar projeto</h1>
+    <p class="subtitulo">
+      Altera o estado do projeto para <strong>Finalizado</strong> usando
+      <code>PATCH /projeto/{id}/estado</code>.
+    </p>
+
+    <div id="mensagem" class="mensagem"></div>
+
+    <div class="card">
+      <form id="form-finalizar" novalidate>
+        <div class="campo">
+          <label for="projeto">Projeto *</label>
+          <select id="projeto" name="projeto" required>
+            <option value="">Carregando projetos...</option>
+          </select>
+        </div>
+
+        <div id="detalhes" class="card" style="display: none; background: #f8fafc;">
+          <h2 style="font-size: 1rem;">Detalhes do projeto</h2>
+          <p class="dica" id="detalhes-texto" style="margin: 0;"></p>
+        </div>
+
+        <div class="acoes">
+          <button type="submit" id="btn-finalizar">Finalizar projeto</button>
+          <a class="botao secundario" href="/projetos.html">Ver lista</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Avaliação Substitutiva — OO e Desenvolvimento de Aplicativos — 2026
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const mensagem = document.getElementById("mensagem");
+    const form = document.getElementById("form-finalizar");
+    const select = document.getElementById("projeto");
+    const detalhes = document.getElementById("detalhes");
+    const detalhesTexto = document.getElementById("detalhes-texto");
+    let projetos = [];
+
+    function desenharDetalhes() {
+      const projeto = projetos.find((p) => p.id === Number(select.value));
+      if (!projeto) {
+        detalhes.style.display = "none";
+        return;
+      }
+      detalhes.style.display = "block";
+      detalhesTexto.textContent =
+        `GP: ${projeto.gp?.nome ?? "-"} | GF: ${projeto.gf?.nome ?? "-"} | ` +
+        `Início: ${API.formatarData(projeto.dataInicio)} | Estado atual: ${API.rotuloEstado(projeto.estado)}`;
+    }
+
+    async function carregarProjetos() {
+      try {
+        projetos = await API.listarProjetos();
+        const disponiveis = projetos.filter(
+          (p) => p.estado !== "FINALIZADO" && p.estado !== "CANCELADO"
+        );
+
+        if (!disponiveis.length) {
+          select.innerHTML = '<option value="">Nenhum projeto disponível para finalizar</option>';
+          document.getElementById("btn-finalizar").disabled = true;
+        } else {
+          select.innerHTML = '<option value="">Selecione o projeto...</option>' +
+            disponiveis.map((p) =>
+              `<option value="${p.id}">#${p.id} — ${API.escaparHtml(p.nome)} (${API.rotuloEstado(p.estado)})</option>`
+            ).join("");
+          document.getElementById("btn-finalizar").disabled = false;
+        }
+        desenharDetalhes();
+      } catch (erro) {
+        select.innerHTML = '<option value="">Falha ao carregar projetos</option>';
+        API.mostrarMensagem(mensagem, erro.message, "erro");
+      }
+    }
+
+    select.addEventListener("change", desenharDetalhes);
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const id = Number(select.value);
+      if (!id) {
+        API.mostrarMensagem(mensagem, "Selecione um projeto.", "erro");
+        return;
+      }
+
+      const botao = document.getElementById("btn-finalizar");
+      botao.disabled = true;
+      try {
+        const projeto = await API.finalizarProjeto(id);
+        API.mostrarMensagem(
+          mensagem,
+          `Projeto #${projeto.id} — ${projeto.nome} agora está ${API.rotuloEstado(projeto.estado)}.`,
+          "sucesso"
+        );
+        await carregarProjetos();
+      } catch (erro) {
+        API.mostrarMensagem(mensagem, erro.message, "erro");
+        botao.disabled = false;
+      }
+    });
+
+    carregarProjetos();
+  </script>
+</body>
+</html>

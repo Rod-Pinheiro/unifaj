@@ -1,0 +1,80 @@
+@startuml Questao6_Observer
+!pragma layout elk
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam class {
+  BackgroundColor #FDFDFD
+  BorderColor #333333
+  ArrowColor #333333
+}
+hide empty members
+
+title Questão 6 - Padrão de Projeto Observer (somente modelagem)\nProjeto notifica GerenteFuncionalSession sobre alterações
+
+package "Padrão Observer" <<Folder>> {
+
+  abstract class Subject {
+    - observadores: List<Observador>
+    + adicionarObservador(o: Observador): void
+    + removerObservador(o: Observador): void
+    + notificarObservadores(): void
+  }
+
+  class Projeto extends Subject {
+    - id: int
+    - nome: String
+    - estado: EstadoProjeto
+    + alterarEstado(novo: EstadoProjeto): void
+    + getEstado(): EstadoProjeto
+  }
+
+  interface Observador <<interface>> {
+    + atualizar(projeto: Projeto): void
+  }
+
+  class GerenteFuncionalSession implements Observador {
+    - gerenteFuncional: GerenteFuncional
+    - ultimaNotificacao: String
+    + atualizar(projeto: Projeto): void
+    + notificarGerente(msg: String): void
+  }
+
+  class ProjetoDao {
+    - projetos: Map<Integer, Projeto>
+    + salvar(projeto: Projeto): Projeto
+    + registrarObservador(projeto: Projeto, obs: Observador): void
+    + alterarEstado(id: int, estado: EstadoProjeto): Projeto
+    + obter(id: int): Projeto
+  }
+
+  class GerenteFuncional {
+    - id: int
+    - nome: String
+    - email: String
+    + receberNotificacao(msg: String): void
+  }
+
+  enum EstadoProjeto {
+    NAO_INICIADO
+    ATIVO
+    CANCELADO
+    FINALIZADO
+  }
+}
+
+' Projeto (ConcreteSubject) notifica a interface Observador
+Projeto "1" --> "0..*" Observador : notifica >
+
+' A sessão concreta observa e atualiza o gerente funcional
+GerenteFuncionalSession --> GerenteFuncional : atualiza >
+
+' O DAO registra o projeto e conecta o observer
+ProjetoDao "1" o-- "0..*" Projeto : registra >
+ProjetoDao --> GerenteFuncionalSession : cria/registra >
+
+' Estado do projeto
+Projeto "1" --> "1" EstadoProjeto : possui >
+
+@enduml

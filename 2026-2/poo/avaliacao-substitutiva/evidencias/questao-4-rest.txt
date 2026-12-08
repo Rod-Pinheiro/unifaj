@@ -1,0 +1,357 @@
+
+===== 1) GET http://localhost:8080/projeto  (listar todos) =====
+[
+  {
+    "id": 1,
+    "nome": "Portal do Cliente",
+    "gp": {
+      "id": 1,
+      "nome": "Ana Souza",
+      "email": "ana.souza@empresa.com",
+      "portfolio": "Portfólio Digital"
+    },
+    "gf": {
+      "id": 1,
+      "nome": "Carlos Lima",
+      "email": "carlos.lima@empresa.com",
+      "cargo": "Gerente de Engenharia",
+      "setor": {
+        "id": 1,
+        "nome": "Tecnologia",
+        "descricao": "Desenvolvimento de software e infraestrutura"
+      }
+    },
+    "dataInicio": "2026-02-01",
+    "estado": "ATIVO"
+  },
+  {
+    "id": 2,
+    "nome": "App Mobile",
+    "gp": {
+      "id": 1,
+      "nome": "Ana Souza",
+      "email": "ana.souza@empresa.com",
+      "portfolio": "Portfólio Digital"
+    },
+    "gf": {
+      "id": 2,
+      "nome": "Marina Alves",
+      "email": "marina.alves@empresa.com",
+      "cargo": "Gerente de Pessoas",
+      "setor": {
+        "id": 2,
+        "nome": "Pessoas",
+        "descricao": "Gestão de pessoas e cultura"
+      }
+    },
+    "dataInicio": "2026-03-10",
+    "estado": "NAO_INICIADO"
+  },
+  {
+    "id": 3,
+    "nome": "Migração ERP",
+    "gp": {
+      "id": 2,
+      "nome": "Bruno Costa",
+      "email": "bruno.costa@empresa.com",
+      "portfolio": "Portfólio Corporativo"
+    },
+    "gf": {
+      "id": 1,
+      "nome": "Carlos Lima",
+      "email": "carlos.lima@empresa.com",
+      "cargo": "Gerente de Engenharia",
+      "setor": {
+        "id": 1,
+        "nome": "Tecnologia",
+        "descricao": "Desenvolvimento de software e infraestrutura"
+      }
+    },
+    "dataInicio": "2026-01-15",
+    "estado": "ATIVO"
+  },
+  {
+    "id": 4,
+    "nome": "Data Warehouse",
+    "gp": {
+      "id": 2,
+      "nome": "Bruno Costa",
+      "email": "bruno.costa@empresa.com",
+      "portfolio": "Portfólio Corporativo"
+    },
+    "gf": {
+      "id": 2,
+      "nome": "Marina Alves",
+      "email": "marina.alves@empresa.com",
+      "cargo": "Gerente de Pessoas",
+      "setor": {
+        "id": 2,
+        "nome": "Pessoas",
+        "descricao": "Gestão de pessoas e cultura"
+      }
+    },
+    "dataInicio": "2025-11-20",
+    "estado": "FINALIZADO"
+  }
+]
+
+===== 2) POST http://localhost:8080/projeto  (incluir como NAO_INICIADO) =====
+{
+  "nome": "Sistema de RH",
+  "gp": { "id": 1 },
+  "gf": { "id": 2 },
+  "dataInicio": "2026-07-01",
+  "estado": "NAO_INICIADO"
+}
+
+{
+  "id": 100,
+  "nome": "Sistema de RH",
+  "gp": {
+    "id": 1,
+    "nome": "Ana Souza",
+    "email": "ana.souza@empresa.com",
+    "portfolio": "Portfólio Digital"
+  },
+  "gf": {
+    "id": 2,
+    "nome": "Marina Alves",
+    "email": "marina.alves@empresa.com",
+    "cargo": "Gerente de Pessoas",
+    "setor": {
+      "id": 2,
+      "nome": "Pessoas",
+      "descricao": "Gestão de pessoas e cultura"
+    }
+  },
+  "dataInicio": "2026-07-01",
+  "estado": "NAO_INICIADO"
+}
+HTTP 201 Created - id gerado: 100
+
+===== 3) GET http://localhost:8080/projeto/100  (obter o projeto incluído) =====
+{
+  "id": 100,
+  "nome": "Sistema de RH",
+  "gp": {
+    "id": 1,
+    "nome": "Ana Souza",
+    "email": "ana.souza@empresa.com",
+    "portfolio": "Portfólio Digital"
+  },
+  "gf": {
+    "id": 2,
+    "nome": "Marina Alves",
+    "email": "marina.alves@empresa.com",
+    "cargo": "Gerente de Pessoas",
+    "setor": {
+      "id": 2,
+      "nome": "Pessoas",
+      "descricao": "Gestão de pessoas e cultura"
+    }
+  },
+  "dataInicio": "2026-07-01",
+  "estado": "NAO_INICIADO"
+}
+
+===== 4) PUT http://localhost:8080/projeto/100  (alterar nome, GP/GF e estado para ATIVO) =====
+{
+  "nome": "Sistema de RH (v2)",
+  "gp": { "id": 2 },
+  "gf": { "id": 1 },
+  "dataInicio": "2026-07-05",
+  "estado": "ATIVO"
+}
+
+{
+  "id": 100,
+  "nome": "Sistema de RH (v2)",
+  "gp": {
+    "id": 2,
+    "nome": "Bruno Costa",
+    "email": "bruno.costa@empresa.com",
+    "portfolio": "Portfólio Corporativo"
+  },
+  "gf": {
+    "id": 1,
+    "nome": "Carlos Lima",
+    "email": "carlos.lima@empresa.com",
+    "cargo": "Gerente de Engenharia",
+    "setor": {
+      "id": 1,
+      "nome": "Tecnologia",
+      "descricao": "Desenvolvimento de software e infraestrutura"
+    }
+  },
+  "dataInicio": "2026-07-05",
+  "estado": "ATIVO"
+}
+
+===== 5) PATCH http://localhost:8080/projeto/100/estado  (finalizar o projeto) =====
+{ "estado": "FINALIZADO" }
+{
+  "id": 100,
+  "nome": "Sistema de RH (v2)",
+  "gp": {
+    "id": 2,
+    "nome": "Bruno Costa",
+    "email": "bruno.costa@empresa.com",
+    "portfolio": "Portfólio Corporativo"
+  },
+  "gf": {
+    "id": 1,
+    "nome": "Carlos Lima",
+    "email": "carlos.lima@empresa.com",
+    "cargo": "Gerente de Engenharia",
+    "setor": {
+      "id": 1,
+      "nome": "Tecnologia",
+      "descricao": "Desenvolvimento de software e infraestrutura"
+    }
+  },
+  "dataInicio": "2026-07-05",
+  "estado": "FINALIZADO"
+}
+
+===== 6) DELETE http://localhost:8080/projeto/100  (excluir) =====
+HTTP 204
+
+===== 7) GET http://localhost:8080/projeto/100  (confirmar que foi excluído: 404) =====
+{
+  "timestamp": "2026-12-08T18:21:13.253729124",
+  "status": 404,
+  "erro": "Not Found",
+  "mensagem": "Projeto com id 100 não encontrado."
+}
+HTTP 404
+
+===== 8) POST inválido (sem nome/GP/GF) -> 400 =====
+{
+  "timestamp": "2026-12-08T18:21:13.267192843",
+  "status": 400,
+  "erro": "Bad Request",
+  "mensagem": "Nome do projeto é obrigatório."
+}
+HTTP 400
+
+===== 9) GET http://localhost:8080/gerente-funcional  (segundo agregado com DAO) =====
+[
+  {
+    "id": 1,
+    "nome": "Carlos Lima",
+    "email": "carlos.lima@empresa.com",
+    "cargo": "Gerente de Engenharia",
+    "setor": {
+      "id": 1,
+      "nome": "Tecnologia",
+      "descricao": "Desenvolvimento de software e infraestrutura"
+    }
+  },
+  {
+    "id": 2,
+    "nome": "Marina Alves",
+    "email": "marina.alves@empresa.com",
+    "cargo": "Gerente de Pessoas",
+    "setor": {
+      "id": 2,
+      "nome": "Pessoas",
+      "descricao": "Gestão de pessoas e cultura"
+    }
+  }
+]
+
+===== 10) GET http://localhost:8080/projeto  (lista final) =====
+[
+  {
+    "id": 1,
+    "nome": "Portal do Cliente",
+    "gp": {
+      "id": 1,
+      "nome": "Ana Souza",
+      "email": "ana.souza@empresa.com",
+      "portfolio": "Portfólio Digital"
+    },
+    "gf": {
+      "id": 1,
+      "nome": "Carlos Lima",
+      "email": "carlos.lima@empresa.com",
+      "cargo": "Gerente de Engenharia",
+      "setor": {
+        "id": 1,
+        "nome": "Tecnologia",
+        "descricao": "Desenvolvimento de software e infraestrutura"
+      }
+    },
+    "dataInicio": "2026-02-01",
+    "estado": "ATIVO"
+  },
+  {
+    "id": 2,
+    "nome": "App Mobile",
+    "gp": {
+      "id": 1,
+      "nome": "Ana Souza",
+      "email": "ana.souza@empresa.com",
+      "portfolio": "Portfólio Digital"
+    },
+    "gf": {
+      "id": 2,
+      "nome": "Marina Alves",
+      "email": "marina.alves@empresa.com",
+      "cargo": "Gerente de Pessoas",
+      "setor": {
+        "id": 2,
+        "nome": "Pessoas",
+        "descricao": "Gestão de pessoas e cultura"
+      }
+    },
+    "dataInicio": "2026-03-10",
+    "estado": "NAO_INICIADO"
+  },
+  {
+    "id": 3,
+    "nome": "Migração ERP",
+    "gp": {
+      "id": 2,
+      "nome": "Bruno Costa",
+      "email": "bruno.costa@empresa.com",
+      "portfolio": "Portfólio Corporativo"
+    },
+    "gf": {
+      "id": 1,
+      "nome": "Carlos Lima",
+      "email": "carlos.lima@empresa.com",
+      "cargo": "Gerente de Engenharia",
+      "setor": {
+        "id": 1,
+        "nome": "Tecnologia",
+        "descricao": "Desenvolvimento de software e infraestrutura"
+      }
+    },
+    "dataInicio": "2026-01-15",
+    "estado": "ATIVO"
+  },
+  {
+    "id": 4,
+    "nome": "Data Warehouse",
+    "gp": {
+      "id": 2,
+      "nome": "Bruno Costa",
+      "email": "bruno.costa@empresa.com",
+      "portfolio": "Portfólio Corporativo"
+    },
+    "gf": {
+      "id": 2,
+      "nome": "Marina Alves",
+      "email": "marina.alves@empresa.com",
+      "cargo": "Gerente de Pessoas",
+      "setor": {
+        "id": 2,
+        "nome": "Pessoas",
+        "descricao": "Gestão de pessoas e cultura"
+      }
+    },
+    "dataInicio": "2025-11-20",
+    "estado": "FINALIZADO"
+  }
+]
