@@ -20,6 +20,7 @@ O Maven Wrapper (`./mvnw`) veio junto com o projeto gerado.
 ```
 avaliacao-substitutiva/
 ├── README.md                         este relatório
+├── ROTEIRO-APRESENTACAO.md           roteiro de apresentação (Q1 → Q6)
 ├── Projetos.csv                      arquivo da Questão 2
 ├── diagramas/
 │   ├── questao-1-classes.puml        fonte PlantUML da Questão 1
@@ -73,7 +74,7 @@ Fontes: [`diagramas/questao-1-classes.puml`](diagramas/questao-1-classes.puml) �
 
 ### a) Classes de negócio com atributos (mínimo 8)
 
-O modelo possui **10 classes de negócio** (fora HTML, Controllers e DAOs):
+O modelo possui **9 classes de negócio + a enumeração `EstadoProjeto`** (10 elementos no pacote de negócio, fora HTML, Controllers e DAOs):
 
 | # | Classe | Principais atributos | Papel no domínio |
 |---|--------|----------------------|------------------|
@@ -404,7 +405,7 @@ Resultado dos testes (evidência completa em
 
 ## Checklist do enunciado
 
-- [x] **1a** 10 classes de negócio com atributos (mínimo 8)
+- [x] **1a** 9 classes de negócio + enumeração (10 elementos, mínimo 8 classes)
 - [x] **1b** Controllers e DAOs para `Projeto` e `GerenteFuncional`
 - [x] **1c** Associações com cardinalidade + 2 heranças
 - [x] **1d** Páginas HTML associadas aos Controllers, que usam os DAOs
