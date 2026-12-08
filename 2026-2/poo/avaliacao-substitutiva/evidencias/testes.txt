@@ -2,39 +2,39 @@
 [INFO] Loaded 24813 auto-discovered prefixes for remote repository central (prefixes-central.txt)
 [INFO] 
 [INFO] ------------------------< unifaj:projetos-api >-------------------------
-[INFO] Building projetos-api 1.0.0
+[INFO] Building projetos-api 0.0.1-SNAPSHOT
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
-[INFO] --- clean:3.4.1:clean (default-clean) @ projetos-api ---
+[INFO] --- clean:3.5.0:clean (default-clean) @ projetos-api ---
 [INFO] Deleting /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api/target
 [INFO] 
-[INFO] --- resources:3.3.1:resources (default-resources) @ projetos-api ---
+[INFO] --- resources:3.5.0:resources (default-resources) @ projetos-api ---
 [INFO] Copying 1 resource from src/main/resources to target/classes
 [INFO] Copying 9 resources from src/main/resources to target/classes
 [INFO] 
-[INFO] --- compiler:3.14.1:compile (default-compile) @ projetos-api ---
+[INFO] --- compiler:3.16.0:compile (default-compile) @ projetos-api ---
 [INFO] Recompiling the module because of changed source code.
 [INFO] Compiling 22 source files with javac [debug parameters release 17] to target/classes
 [INFO] 
-[INFO] --- resources:3.3.1:testResources (default-testResources) @ projetos-api ---
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ projetos-api ---
 [INFO] skip non existing resourceDirectory /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api/src/test/resources
 [INFO] 
-[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ projetos-api ---
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ projetos-api ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] Compiling 4 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api/src/test/java/unifaj/projetos/controle/ProjetoRestControllerTest.java: /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api/src/test/java/unifaj/projetos/controle/ProjetoRestControllerTest.java uses or overrides a deprecated API.
+[INFO] /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api/src/test/java/unifaj/projetos/controle/ProjetoRestControllerTest.java: Recompile with -Xlint:deprecation for details.
 [INFO] 
-[INFO] --- surefire:3.5.5:test (default-test) @ projetos-api ---
+[INFO] --- surefire:3.6.1:test (default-test) @ projetos-api ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
 [INFO] 
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
-[INFO] Running unifaj.projetos.arquivo.ProjetoCsvServiceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in unifaj.projetos.arquivo.ProjetoCsvServiceTest
-[INFO] Running unifaj.projetos.controle.ProjetoRestControllerTest
-18:26:06.681 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [unifaj.projetos.controle.ProjetoRestControllerTest]: ProjetoRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-18:26:06.811 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration unifaj.projetos.ProjetosApplication for test class unifaj.projetos.controle.ProjetoRestControllerTest
+[INFO] Running unifaj.projetos.ProjetosApiApplicationTests
+18:31:03.416 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [unifaj.projetos.ProjetosApiApplicationTests]: ProjetosApiApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:31:03.496 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration unifaj.projetos.ProjetosApiApplication for test class unifaj.projetos.ProjetosApiApplicationTests
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -43,29 +43,28 @@
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::               (v3.5.14)
+ :: Spring Boot ::                (v4.2.0)
 
-2026-12-08T18:26:07.182-03:00  INFO 37709 --- [projetos-api] [           main] u.p.controle.ProjetoRestControllerTest   : Starting ProjetoRestControllerTest using Java 21.0.13.1 with PID 37709 (started by rod in /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api)
-2026-12-08T18:26:07.183-03:00  INFO 37709 --- [projetos-api] [           main] u.p.controle.ProjetoRestControllerTest   : No active profile set, falling back to 1 default profile: "default"
-2026-12-08T18:26:07.915-03:00  INFO 37709 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-08T18:26:08.053-03:00  INFO 37709 --- [projetos-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testrestdb user=SA
-2026-12-08T18:26:08.056-03:00  INFO 37709 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-08T18:26:08.291-03:00  INFO 37709 --- [projetos-api] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-12-08T18:26:08.488-03:00  INFO 37709 --- [projetos-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testrestdb'
-2026-12-08T18:26:08.551-03:00  INFO 37709 --- [projetos-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-08T18:26:08.552-03:00  INFO 37709 --- [projetos-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-08T18:26:08.554-03:00  INFO 37709 --- [projetos-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-08T18:26:08.578-03:00  INFO 37709 --- [projetos-api] [           main] u.p.controle.ProjetoRestControllerTest   : Started ProjetoRestControllerTest in 1.631 seconds (process running for 2.5)
+2026-12-08T18:31:03.868-03:00  INFO 47283 --- [projetos-api] [           main] u.projetos.ProjetosApiApplicationTests   : Starting ProjetosApiApplicationTests using Java 21.0.13.1 with PID 47283 (started by rod in /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api)
+2026-12-08T18:31:03.870-03:00  INFO 47283 --- [projetos-api] [           main] u.projetos.ProjetosApiApplicationTests   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T18:31:04.516-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T18:31:04.639-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:projetosdb user=SA
+2026-12-08T18:31:04.642-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T18:31:04.857-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-08T18:31:05.129-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:projetosdb'
+2026-12-08T18:31:05.201-03:00  INFO 47283 --- [projetos-api] [           main] u.projetos.ProjetosApiApplicationTests   : Started ProjetosApiApplicationTests in 1.591 seconds (process running for 2.553)
 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-WARNING: A Java agent has been loaded dynamically (/home/rod/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: A Java agent has been loaded dynamically (/home/rod/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.776 s -- in unifaj.projetos.controle.ProjetoRestControllerTest
-[INFO] Running unifaj.projetos.persistencia.ProjetoDaoTest
-2026-12-08T18:26:09.343-03:00  INFO 37709 --- [projetos-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [unifaj.projetos.persistencia.ProjetoDaoTest]: ProjetoDaoTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T18:26:09.350-03:00  INFO 37709 --- [projetos-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration unifaj.projetos.ProjetosApplication for test class unifaj.projetos.persistencia.ProjetoDaoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.471 s -- in unifaj.projetos.ProjetosApiApplicationTests
+[INFO] Running unifaj.projetos.arquivo.ProjetoCsvServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in unifaj.projetos.arquivo.ProjetoCsvServiceTest
+[INFO] Running unifaj.projetos.controle.ProjetoRestControllerTest
+2026-12-08T18:31:05.816-03:00  INFO 47283 --- [projetos-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [unifaj.projetos.controle.ProjetoRestControllerTest]: ProjetoRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T18:31:05.841-03:00  INFO 47283 --- [projetos-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration unifaj.projetos.ProjetosApiApplication for test class unifaj.projetos.controle.ProjetoRestControllerTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -74,25 +73,50 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::               (v3.5.14)
+ :: Spring Boot ::                (v4.2.0)
 
-2026-12-08T18:26:09.381-03:00  INFO 37709 --- [projetos-api] [           main] u.projetos.persistencia.ProjetoDaoTest   : Starting ProjetoDaoTest using Java 21.0.13.1 with PID 37709 (started by rod in /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api)
-2026-12-08T18:26:09.382-03:00  INFO 37709 --- [projetos-api] [           main] u.projetos.persistencia.ProjetoDaoTest   : No active profile set, falling back to 1 default profile: "default"
-2026-12-08T18:26:09.577-03:00  INFO 37709 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
-2026-12-08T18:26:09.580-03:00  INFO 37709 --- [projetos-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:testedb user=SA
-2026-12-08T18:26:09.580-03:00  INFO 37709 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
-2026-12-08T18:26:09.621-03:00  INFO 37709 --- [projetos-api] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-12-08T18:26:09.669-03:00  INFO 37709 --- [projetos-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testedb'
-2026-12-08T18:26:09.686-03:00  INFO 37709 --- [projetos-api] [           main] u.projetos.persistencia.ProjetoDaoTest   : Started ProjetoDaoTest in 0.331 seconds (process running for 3.608)
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.376 s -- in unifaj.projetos.persistencia.ProjetoDaoTest
+2026-12-08T18:31:05.878-03:00  INFO 47283 --- [projetos-api] [           main] u.p.controle.ProjetoRestControllerTest   : Starting ProjetoRestControllerTest using Java 21.0.13.1 with PID 47283 (started by rod in /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api)
+2026-12-08T18:31:05.878-03:00  INFO 47283 --- [projetos-api] [           main] u.p.controle.ProjetoRestControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T18:31:06.116-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-08T18:31:06.119-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:testrestdb user=SA
+2026-12-08T18:31:06.120-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-08T18:31:06.173-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-08T18:31:06.235-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testrestdb'
+2026-12-08T18:31:06.270-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T18:31:06.271-03:00  INFO 47283 --- [projetos-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T18:31:06.273-03:00  INFO 47283 --- [projetos-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T18:31:06.283-03:00  INFO 47283 --- [projetos-api] [           main] u.p.controle.ProjetoRestControllerTest   : Started ProjetoRestControllerTest in 0.433 seconds (process running for 3.635)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.691 s -- in unifaj.projetos.controle.ProjetoRestControllerTest
+[INFO] Running unifaj.projetos.persistencia.ProjetoDaoTest
+2026-12-08T18:31:06.508-03:00  INFO 47283 --- [projetos-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [unifaj.projetos.persistencia.ProjetoDaoTest]: ProjetoDaoTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T18:31:06.516-03:00  INFO 47283 --- [projetos-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration unifaj.projetos.ProjetosApiApplication for test class unifaj.projetos.persistencia.ProjetoDaoTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-08T18:31:06.536-03:00  INFO 47283 --- [projetos-api] [           main] u.projetos.persistencia.ProjetoDaoTest   : Starting ProjetoDaoTest using Java 21.0.13.1 with PID 47283 (started by rod in /home/rod/Work/unifaj/2026-2/poo/avaliacao-substitutiva/projetos-api)
+2026-12-08T18:31:06.536-03:00  INFO 47283 --- [projetos-api] [           main] u.projetos.persistencia.ProjetoDaoTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T18:31:06.657-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-08T18:31:06.660-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:testedb user=SA
+2026-12-08T18:31:06.660-03:00  INFO 47283 --- [projetos-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-08T18:31:06.694-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-08T18:31:06.752-03:00  INFO 47283 --- [projetos-api] [           main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testedb'
+2026-12-08T18:31:06.779-03:00  INFO 47283 --- [projetos-api] [           main] u.projetos.persistencia.ProjetoDaoTest   : Started ProjetoDaoTest in 0.259 seconds (process running for 4.131)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.303 s -- in unifaj.projetos.persistencia.ProjetoDaoTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  6.130 s
-[INFO] Finished at: 2026-12-08T18:26:09-03:00
+[INFO] Total time:  7.234 s
+[INFO] Finished at: 2026-12-08T18:31:06-03:00
 [INFO] ------------------------------------------------------------------------

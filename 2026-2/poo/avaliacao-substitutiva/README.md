@@ -5,6 +5,11 @@ Implementação completa das Questões 1 a 6: modelagem UML, manipulação de ar
 DAO com JDBC (Spring Boot + H2, sem JPA), interface REST, interface HTML com `fetch`
 e modelagem do padrão Observer.
 
+O projeto `projetos-api` foi gerado pelo **Spring Initializr** (https://start.spring.io)
+com Maven, Java 17, Spring Boot 4.2.0, group `unifaj`, artifact `projetos-api`,
+package `unifaj.projetos` e dependências **Spring Web (WebMVC)**, **JDBC API** e **H2 Database**.
+O Maven Wrapper (`./mvnw`) veio junto com o projeto gerado.
+
 **Aluno(a):** ______________________  **RA:** ______________
 **NOTA DA PROVA:** ______  **TRAB./ATIV.:** ______  **NOTA FINAL:** ______
 
@@ -25,10 +30,12 @@ avaliacao-substitutiva/
 │   ├── demonstracao-curl.sh          script da demonstração REST (Questão 4)
 │   ├── questao-2-arquivo.txt         saída da execução do CSV (Questão 2)
 │   ├── questao-4-rest.txt            saída completa do curl (Questão 4)
+│   ├── testes.txt                    saída do `./mvnw clean test` (14 testes)
 │   ├── questao-5-*.png               telas da interface HTML (Questão 5)
 │   └── questao-5-interacao.txt       prova da inclusão/finalização via HTML
 └── projetos-api/                     aplicação Spring Boot (Questões 3, 4 e 5)
     ├── pom.xml
+    ├── mvnw / mvnw.cmd / .mvn/        Maven Wrapper gerado pelo Initializr
     └── src/main/java/unifaj/projetos/
         ├── modelo/                   classes de negócio
         ├── persistencia/             DAOs JDBC
@@ -36,6 +43,24 @@ avaliacao-substitutiva/
         ├── arquivo/                  serviço CSV (Questão 2)
         └── excecao/
 ```
+
+### Projeto base gerado no Spring Initializr
+
+O esqueleto foi baixado diretamente do Initializr com o comando:
+
+```bash
+curl -sS https://start.spring.io/starter.zip \
+  -d type=maven-project -d language=java -d bootVersion=4.2.0 \
+  -d groupId=unifaj -d artifactId=projetos-api -d name=projetos-api \
+  -d packageName=unifaj.projetos -d packaging=jar -d javaVersion=17 \
+  -d dependencies=web,jdbc,h2 -o projetos-api.zip
+unzip projetos-api.zip
+```
+
+Depois, o código das Questões 2–5 foi migrado para a estrutura gerada
+(`src/main/java/unifaj/projetos/...`, `src/main/resources/...` e `src/test/java/...`),
+mantendo o `ProjetosApiApplication`, o `mvnw` e as dependências do Initializr.
+Para a Questão 2 foi acrescentado apenas o `exec-maven-plugin` no `pom.xml`.
 
 ---
 
@@ -128,7 +153,7 @@ Demonstração executável: [`Questao2Demo`](projetos-api/src/main/java/unifaj/p
 ```bash
 cd projetos-api
 cp ../Projetos.csv /tmp/Projetos.csv
-mvn -q compile exec:java -Dexec.args="/tmp/Projetos.csv"
+./mvnw -q compile exec:java -Dexec.args="/tmp/Projetos.csv"
 ```
 
 Saída comprovada em [`evidencias/questao-2-arquivo.txt`](evidencias/questao-2-arquivo.txt):
@@ -346,11 +371,11 @@ Pré-requisitos: Java 17+ e Maven.
 ```bash
 cd projetos-api
 
-# testes automatizados (13 testes)
-mvn test
+# testes automatizados (14 testes)
+./mvnw test
 
 # executar a aplicação
-mvn spring-boot:run
+./mvnw spring-boot:run
 # interface: http://localhost:8080/
 # H2 console: http://localhost:8080/h2-console
 #   JDBC URL: jdbc:h2:mem:projetosdb | usuário: sa | senha: (vazia)
@@ -369,7 +394,9 @@ Resultado dos testes (evidência completa em
 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
 [INFO] Running unifaj.projetos.persistencia.ProjetoDaoTest
 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running unifaj.projetos.ProjetosApiApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```
 

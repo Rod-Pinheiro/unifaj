@@ -218,7 +218,7 @@ HTTP 204
 
 ===== 7) GET http://localhost:8080/projeto/100  (confirmar que foi excluído: 404) =====
 {
-  "timestamp": "2026-12-08T18:21:13.253729124",
+  "timestamp": "2026-12-08T18:30:46.350235488",
   "status": 404,
   "erro": "Not Found",
   "mensagem": "Projeto com id 100 não encontrado."
@@ -227,7 +227,7 @@ HTTP 404
 
 ===== 8) POST inválido (sem nome/GP/GF) -> 400 =====
 {
-  "timestamp": "2026-12-08T18:21:13.267192843",
+  "timestamp": "2026-12-08T18:30:46.363300496",
   "status": 400,
   "erro": "Bad Request",
   "mensagem": "Nome do projeto é obrigatório."
