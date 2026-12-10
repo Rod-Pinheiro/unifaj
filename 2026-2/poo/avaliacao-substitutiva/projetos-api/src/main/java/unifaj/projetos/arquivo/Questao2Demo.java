@@ -20,7 +20,7 @@ public class Questao2Demo {
 		Path arquivo = Path.of(args.length > 0 ? args[0] : "Projetos.csv");
 		ProjetoArquivoService servico = new ProjetoArquivoService(arquivo);
 
-		System.out.println("Arquivo CSV: " + arquivo.toAbsolutePath());
+		System.out.println("Arquivo CSV: " + arquivo);
 		imprimir("LISTA INICIAL (todos os projetos)", servico.lerTodos());
 
 		System.out.println("Atualizando o projeto 2 para FINALIZADO...");

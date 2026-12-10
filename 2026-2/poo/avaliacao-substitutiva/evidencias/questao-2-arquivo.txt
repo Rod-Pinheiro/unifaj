@@ -1,4 +1,4 @@
-Arquivo CSV: /tmp/opencode/Projetos.csv
+Arquivo CSV: ./Projetos.csv
 
 === LISTA INICIAL (todos os projetos) (4 projeto(s)) ===
 ID   NOME                   GP             GF               INICIO       ESTADO

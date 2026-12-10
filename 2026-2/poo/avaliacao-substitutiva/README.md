@@ -152,8 +152,9 @@ Demonstração executável: [`Questao2Demo`](projetos-api/src/main/java/unifaj/p
 
 ```bash
 cd projetos-api
-cp ../Projetos.csv /tmp/Projetos.csv
-./mvnw -q compile exec:java -Dexec.args="/tmp/Projetos.csv"
+cp ../Projetos.csv ./Projetos.csv
+./mvnw -q compile exec:java -Dexec.args="./Projetos.csv"
+rm Projetos.csv
 ```
 
 Saída comprovada em [`evidencias/questao-2-arquivo.txt`](evidencias/questao-2-arquivo.txt):
