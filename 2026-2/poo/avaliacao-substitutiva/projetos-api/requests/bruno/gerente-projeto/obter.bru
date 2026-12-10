@@ -1,0 +1,19 @@
+meta {
+  name: Obter gerente de projeto
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Busca um gerente de projeto pelo id.
+}

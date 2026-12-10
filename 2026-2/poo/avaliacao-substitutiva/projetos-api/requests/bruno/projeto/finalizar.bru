@@ -1,0 +1,25 @@
+meta {
+  name: Finalizar projeto
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/projeto/{{projetoId}}/estado
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "estado": "FINALIZADO"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Altera somente o estado do projeto. Valores aceitos: NAO_INICIADO, ATIVO, CANCELADO, FINALIZADO.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Incluir gerente de projeto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/gerente-projeto
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Renata Alves",
+    "email": "renata.alves@empresa.com",
+    "portfolio": "Portfolio de Dados"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  Cadastra um gerente de projeto com o portfolio informado.
+}

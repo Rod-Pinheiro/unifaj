@@ -1,0 +1,29 @@
+meta {
+  name: Incluir projeto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/projeto
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Sistema de RH",
+    "gp": { "id": 1 },
+    "gf": { "id": 2 },
+    "dataInicio": "2026-07-01",
+    "estado": "NAO_INICIADO"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  Cadastra um projeto e devolve o registro criado com o id gerado.
+}

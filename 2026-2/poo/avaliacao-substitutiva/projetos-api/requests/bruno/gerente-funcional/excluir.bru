@@ -1,0 +1,19 @@
+meta {
+  name: Excluir gerente funcional
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/gerente-funcional/{{gerenteFuncionalId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Exclui o gerente funcional e responde 204. Falha se houver projeto vinculado.
+}

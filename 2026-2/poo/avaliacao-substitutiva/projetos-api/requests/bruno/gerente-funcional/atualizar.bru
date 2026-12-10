@@ -1,0 +1,28 @@
+meta {
+  name: Atualizar gerente funcional
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/gerente-funcional/{{gerenteFuncionalId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Carlos Lima",
+    "email": "carlos.lima@empresa.com",
+    "cargo": "Gerente de Plataforma",
+    "setor": { "id": 1 }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Atualiza os dados do gerente funcional informado.
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Incluir gerente funcional
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/gerente-funcional
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Paula Mendes",
+    "email": "paula.mendes@empresa.com",
+    "cargo": "Gerente de Produto",
+    "setor": { "id": 3 }
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  Cadastra um gerente funcional vinculado a um setor existente.
+}

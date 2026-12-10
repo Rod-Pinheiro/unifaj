@@ -1,0 +1,26 @@
+meta {
+  name: Erro de validacao
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/projeto
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "",
+    "dataInicio": "2026-07-01"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Requisicao invalida: falta nome e gerentes. Deve responder 400 com a mensagem de erro em JSON.
+}

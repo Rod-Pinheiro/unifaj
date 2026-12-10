@@ -1,0 +1,19 @@
+meta {
+  name: Excluir projeto
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/projeto/{{projetoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Exclui o projeto e responde 204 sem corpo.
+}

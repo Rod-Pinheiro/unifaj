@@ -1,0 +1,19 @@
+meta {
+  name: Listar projetos
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/projeto
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista todos os projetos cadastrados.
+}

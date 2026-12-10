@@ -1,0 +1,687 @@
+{
+  "info": {
+    "name": "projetos-api",
+    "description": "Requisições da API de projetos (Spring Boot + H2).\n\nVariáveis da coleção: baseUrl (http://localhost:8080), projetoId, gerenteFuncionalId e gerenteProjetoId.\n\nA API responde 200, 201 e 204 no caminho normal, 400 para dados inválidos ou vínculo existente e 404 para id inexistente. Os erros vêm em JSON com timestamp, status, erro e mensagem.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "projetoId",
+      "value": "1"
+    },
+    {
+      "key": "gerenteFuncionalId",
+      "value": "1"
+    },
+    {
+      "key": "gerenteProjetoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Projeto",
+      "item": [
+        {
+          "name": "Listar projetos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto"
+              ]
+            },
+            "description": "Lista todos os projetos cadastrados."
+          }
+        },
+        {
+          "name": "Obter projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto/{{projetoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto",
+                "{{projetoId}}"
+              ]
+            },
+            "description": "Busca um projeto pelo id da variável projetoId."
+          }
+        },
+        {
+          "name": "Incluir projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto"
+              ]
+            },
+            "description": "Cadastra um projeto e devolve o registro criado, com o id gerado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Sistema de RH\",\n  \"gp\": {\n    \"id\": 1\n  },\n  \"gf\": {\n    \"id\": 2\n  },\n  \"dataInicio\": \"2026-07-01\",\n  \"estado\": \"NAO_INICIADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto/{{projetoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto",
+                "{{projetoId}}"
+              ]
+            },
+            "description": "Atualiza nome, gerentes, data de início e estado do projeto.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Portal do Cliente (v2)\",\n  \"gp\": {\n    \"id\": 2\n  },\n  \"gf\": {\n    \"id\": 1\n  },\n  \"dataInicio\": \"2026-02-10\",\n  \"estado\": \"ATIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alterar estado do projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto/{{projetoId}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto",
+                "{{projetoId}}",
+                "estado"
+              ]
+            },
+            "description": "Altera somente o estado. Valores aceitos: NAO_INICIADO, ATIVO, CANCELADO, FINALIZADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"FINALIZADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto/{{projetoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto",
+                "{{projetoId}}"
+              ]
+            },
+            "description": "Exclui o projeto e responde 204 sem corpo."
+          }
+        },
+        {
+          "name": "Erro de validação",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto"
+              ]
+            },
+            "description": "Requisição sem nome e sem gerentes: responde 400 com a mensagem de erro em JSON.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"dataInicio\": \"2026-07-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Projeto inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projeto/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "projeto",
+                "999"
+              ]
+            },
+            "description": "Id que não existe: responde 404 com a mensagem de erro em JSON."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gerente funcional",
+      "item": [
+        {
+          "name": "Listar gerentes funcionais",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-funcional",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-funcional"
+              ]
+            },
+            "description": "Lista os gerentes funcionais com cargo e setor."
+          }
+        },
+        {
+          "name": "Obter gerente funcional",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-funcional/{{gerenteFuncionalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-funcional",
+                "{{gerenteFuncionalId}}"
+              ]
+            },
+            "description": "Busca um gerente funcional pelo id da variável gerenteFuncionalId."
+          }
+        },
+        {
+          "name": "Incluir gerente funcional",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-funcional",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-funcional"
+              ]
+            },
+            "description": "Cadastra um gerente funcional vinculado a um setor existente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Paula Mendes\",\n  \"email\": \"paula.mendes@empresa.com\",\n  \"cargo\": \"Gerente de Produto\",\n  \"setor\": {\n    \"id\": 3\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar gerente funcional",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-funcional/{{gerenteFuncionalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-funcional",
+                "{{gerenteFuncionalId}}"
+              ]
+            },
+            "description": "Atualiza nome, e-mail, cargo e setor do gerente funcional.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Carlos Lima\",\n  \"email\": \"carlos.lima@empresa.com\",\n  \"cargo\": \"Gerente de Plataforma\",\n  \"setor\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir gerente funcional",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-funcional/{{gerenteFuncionalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-funcional",
+                "{{gerenteFuncionalId}}"
+              ]
+            },
+            "description": "Exclui o gerente funcional e responde 204. Os gerentes de exemplo têm projetos vinculados: para ver o 204, envie primeiro a requisição Incluir e use o id devolvido; com os ids de exemplo a resposta é 400."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gerente de projeto",
+      "item": [
+        {
+          "name": "Listar gerentes de projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-projeto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-projeto"
+              ]
+            },
+            "description": "Lista os gerentes de projeto usados nos formulários da interface."
+          }
+        },
+        {
+          "name": "Obter gerente de projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-projeto",
+                "{{gerenteProjetoId}}"
+              ]
+            },
+            "description": "Busca um gerente de projeto pelo id da variável gerenteProjetoId."
+          }
+        },
+        {
+          "name": "Incluir gerente de projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-projeto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "",
+                "gerente-projeto"
+              ]
+            },
+            "description": "Cadastra um gerente de projeto com o portfólio informado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Renata Alves\",\n  \"email\": \"renata.alves@empresa.com\",\n  \"portfolio\": \"Portfólio de Dados\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

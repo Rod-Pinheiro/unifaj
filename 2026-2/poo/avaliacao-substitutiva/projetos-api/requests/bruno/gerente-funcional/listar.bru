@@ -1,0 +1,19 @@
+meta {
+  name: Listar gerentes funcionais
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/gerente-funcional
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista todos os gerentes funcionais com cargo e setor.
+}

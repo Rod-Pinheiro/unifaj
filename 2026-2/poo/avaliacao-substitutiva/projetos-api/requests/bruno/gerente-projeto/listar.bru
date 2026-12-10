@@ -1,0 +1,19 @@
+meta {
+  name: Listar gerentes de projeto
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/gerente-projeto
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista os gerentes de projeto usados no formulario de cadastro.
+}

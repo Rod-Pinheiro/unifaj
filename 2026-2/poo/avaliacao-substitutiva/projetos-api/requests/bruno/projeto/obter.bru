@@ -1,0 +1,19 @@
+meta {
+  name: Obter projeto
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/projeto/{{projetoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Busca um projeto pelo id.
+}

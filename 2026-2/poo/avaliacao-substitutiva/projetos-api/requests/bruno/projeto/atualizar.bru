@@ -1,0 +1,29 @@
+meta {
+  name: Atualizar projeto
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/projeto/{{projetoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Portal do Cliente (v2)",
+    "gp": { "id": 2 },
+    "gf": { "id": 1 },
+    "dataInicio": "2026-02-10",
+    "estado": "ATIVO"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Atualiza todos os dados do projeto.
+}
