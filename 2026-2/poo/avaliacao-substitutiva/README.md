@@ -20,7 +20,6 @@ O Maven Wrapper (`./mvnw`) veio junto com o projeto gerado.
 ```
 avaliacao-substitutiva/
 ├── README.md                         este relatório
-├── ROTEIRO-APRESENTACAO.md           roteiro de apresentação (Q1 → Q6)
 ├── Projetos.csv                      arquivo da Questão 2
 ├── diagramas/
 │   ├── questao-1-classes.puml        fonte PlantUML da Questão 1
