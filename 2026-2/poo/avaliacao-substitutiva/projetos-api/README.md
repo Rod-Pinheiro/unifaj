@@ -124,11 +124,11 @@ projetos-api/
 ├── mvnw / mvnw.cmd / .mvn/
 └── src/
     ├── main/java/unifaj/projetos/
-    │   ├── modelo/         entidades de negócio
-    │   ├── persistencia/   DAOs JDBC
-    │   ├── controle/       controllers REST
-    │   ├── arquivo/        leitura e gravação do CSV
-    │   └── excecao/        exceções de negócio
+    │   ├── model/          entidades de negócio
+    │   ├── persistence/    DAOs JDBC
+    │   ├── controller/     controllers REST
+    │   ├── service/        leitura e gravação do CSV
+    │   └── exception/      exceções de negócio
     ├── main/resources/
     │   ├── schema.sql      criação das tabelas
     │   ├── data.sql        dados de exemplo
