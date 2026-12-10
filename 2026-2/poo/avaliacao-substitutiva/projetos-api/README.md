@@ -60,6 +60,12 @@ para popular os formulários da interface.
 Respostas de erro vêm em JSON com `timestamp`, `status`, `erro` e `mensagem`: `400` para
 dados inválidos ou violação de integridade e `404` para registro inexistente.
 
+### Requisições prontas
+
+Em `requests/` há a coleção de chamadas em formato Postman (`projetos-api.postman_collection.json`,
+importável também no Insomnia e no Bruno) e a mesma coleção em arquivos `.bru` do Bruno.
+Veja `requests/README.md` para as variáveis e a lista completa de requisições.
+
 ### Exemplo
 
 ```bash
@@ -93,7 +99,7 @@ O JavaScript compartilhado fica em `src/main/resources/static/js/api.js`.
 | `GerenteFuncional` | id, nome, e-mail, cargo e setor |
 | `Setor` | id, nome e descrição |
 
-O acesso é feito com `JdbcTemplate` e `PreparedStatement` em `persistencia/`. Para trocar
+O acesso é feito com `JdbcTemplate` e `PreparedStatement` em `persistence/`. Para trocar
 o H2 por MySQL basta ajustar a URL, o driver e o dialeto em `application.properties`.
 
 ## Arquivo CSV
@@ -122,6 +128,7 @@ projetos-api/
 ├── README.md
 ├── pom.xml
 ├── mvnw / mvnw.cmd / .mvn/
+├── requests/               coleção de requisições (Postman e Bruno)
 └── src/
     ├── main/java/unifaj/projetos/
     │   ├── model/          entidades de negócio
