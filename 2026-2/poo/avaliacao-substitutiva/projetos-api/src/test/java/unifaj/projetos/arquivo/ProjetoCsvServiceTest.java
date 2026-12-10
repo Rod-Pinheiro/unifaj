@@ -18,7 +18,7 @@ import unifaj.projetos.excecao.RecursoNaoEncontradoException;
 import unifaj.projetos.modelo.EstadoProjeto;
 import unifaj.projetos.modelo.Projeto;
 
-/** Questão 2 - testes de leitura e atualização do arquivo Projetos.csv. */
+/** Testes de leitura e atualização do arquivo Projetos.csv. */
 class ProjetoCsvServiceTest {
 
 	private static final String CONTEUDO = """

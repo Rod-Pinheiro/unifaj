@@ -71,7 +71,7 @@
 				<artifactId>exec-maven-plugin</artifactId>
 				<version>3.5.1</version>
 				<configuration>
-					<mainClass>unifaj.projetos.arquivo.Questao2Demo</mainClass>
+					<mainClass>unifaj.projetos.arquivo.ProjetosCsvDemo</mainClass>
 				</configuration>
 			</plugin>
 		</plugins>

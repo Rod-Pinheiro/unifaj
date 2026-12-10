@@ -19,7 +19,7 @@ import unifaj.projetos.modelo.Projeto;
 import unifaj.projetos.persistencia.ProjetoDao;
 
 /**
- * Interface REST de Projeto (Questão 4).
+ * Interface REST de Projeto.
  *
  * GET    /projeto
  * GET    /projeto/{id}

@@ -18,7 +18,6 @@ JavaScript consumindo a própria API via `fetch`.
 ## Como executar
 
 ```bash
-cd projetos-api
 ./mvnw spring-boot:run
 ```
 
@@ -103,7 +102,6 @@ A classe `ProjetoArquivoService` lê e regrava `Projetos.csv` (listar, incluir, 
 alterar estado). Para ver o funcionamento:
 
 ```bash
-cd projetos-api
 cp ../Projetos.csv ./Projetos.csv
 ./mvnw -q compile exec:java -Dexec.args="./Projetos.csv"
 rm Projetos.csv
@@ -112,7 +110,6 @@ rm Projetos.csv
 ## Testes
 
 ```bash
-cd projetos-api
 ./mvnw test
 ```
 
@@ -122,6 +119,7 @@ São 14 testes: serviço de CSV, DAO de projeto, controller REST e carregamento 
 
 ```
 projetos-api/
+├── README.md
 ├── pom.xml
 ├── mvnw / mvnw.cmd / .mvn/
 └── src/
@@ -138,5 +136,5 @@ projetos-api/
     └── test/java/unifaj/projetos/
 ```
 
-Os diagramas de classes e do padrão Observer estão em `diagramas/`, com fontes
+Os diagramas de classes e do padrão Observer estão em `../diagramas/`, com fontes
 PlantUML e imagens renderizadas.

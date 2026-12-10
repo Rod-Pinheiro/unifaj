@@ -18,7 +18,7 @@ import unifaj.projetos.modelo.GerenteProjeto;
 import unifaj.projetos.modelo.Projeto;
 
 /**
- * Questão 2 (Arquivos): leitura e atualização de Projetos.csv sem banco de dados.
+ * Leitura e atualização de Projetos.csv sem banco de dados.
  * Formato: id,nome,gp,gf,dataInicio,estado
  */
 public class ProjetoArquivoService {

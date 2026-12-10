@@ -8,13 +8,13 @@ import unifaj.projetos.modelo.EstadoProjeto;
 import unifaj.projetos.modelo.Projeto;
 
 /**
- * Demonstração da Questão 2:
+ * Demonstração de uso do ProjetoArquivoService:
  * 1) lê Projetos.csv e exibe todos os projetos;
  * 2) atualiza projetos para ATIVO/FINALIZADO e exibe o resultado.
  *
  * Uso: mvn -q compile exec:java -Dexec.args="Projetos.csv"
  */
-public class Questao2Demo {
+public class ProjetosCsvDemo {
 
 	public static void main(String[] args) throws Exception {
 		Path arquivo = Path.of(args.length > 0 ? args[0] : "Projetos.csv");

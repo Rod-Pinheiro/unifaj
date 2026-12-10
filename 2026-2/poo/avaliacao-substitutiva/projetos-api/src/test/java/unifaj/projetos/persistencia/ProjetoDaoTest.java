@@ -19,7 +19,7 @@ import unifaj.projetos.modelo.GerenteFuncional;
 import unifaj.projetos.modelo.GerenteProjeto;
 import unifaj.projetos.modelo.Projeto;
 
-/** Questão 3 - testes do DAO JDBC de Projeto. */
+/** Testes do DAO JDBC de Projeto. */
 @SpringBootTest
 @TestPropertySource(properties = {
 		"spring.datasource.url=jdbc:h2:mem:testedb;DB_CLOSE_DELAY=-1",

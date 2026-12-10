@@ -21,7 +21,7 @@ import unifaj.projetos.modelo.Projeto;
 import unifaj.projetos.modelo.Setor;
 
 /**
- * DAO de Projeto utilizando JDBC puro (sem JPA), conforme a Questão 3.
+ * DAO de Projeto utilizando JDBC puro (sem JPA).
  */
 @Repository
 public class ProjetoDao {

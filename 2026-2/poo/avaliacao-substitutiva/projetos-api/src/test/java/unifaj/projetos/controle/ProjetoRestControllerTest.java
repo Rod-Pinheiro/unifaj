@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
-/** Questão 4 - testes da interface REST de Projeto. */
+/** Testes da interface REST de Projeto. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestPropertySource(properties = {

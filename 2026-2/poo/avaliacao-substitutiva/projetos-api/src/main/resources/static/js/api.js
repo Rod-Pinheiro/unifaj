@@ -1,5 +1,5 @@
 /*
- * Questão 5 - acesso à interface REST com fetch.
+ * Acesso à interface REST com fetch.
  * Todas as páginas HTML usam estas funções.
  */
 const API = (() => {
