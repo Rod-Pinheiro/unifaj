@@ -65,6 +65,8 @@ Os valores padrão apontam para os registros criados por `data.sql` na subida da
 | Listar gerentes de projeto | `GET` | `/gerente-projeto` | 200 |
 | Obter gerente de projeto | `GET` | `/gerente-projeto/{{gerenteProjetoId}}` | 200 |
 | Incluir gerente de projeto | `POST` | `/gerente-projeto` | 201 |
+| Atualizar gerente de projeto | `PUT` | `/gerente-projeto/{{gerenteProjetoId}}` | 200 |
+| Excluir gerente de projeto | `DELETE` | `/gerente-projeto/{{gerenteProjetoId}}` | 204 |
 
 ## Observações
 
@@ -74,6 +76,10 @@ Os valores padrão apontam para os registros criados por `data.sql` na subida da
 - Para excluir um gerente funcional, envie primeiro a requisição **Incluir** e use o id
   devolvido em `gerenteFuncionalId`: os gerentes de exemplo têm projetos vinculados e a
   exclusão é bloqueada pela chave estrangeira (resposta 400).
+- Para excluir um gerente de projeto, use um gerente sem projetos vinculados; os gerentes
+  de exemplo são referenciados pelos projetos e a exclusão é bloqueada pela chave estrangeira
+  (resposta 400). Após **Incluir**, atualize `gerenteProjetoId` com o id retornado antes de
+  enviar **Excluir**.
 - **Excluir projeto** apaga o registro de verdade; suba a aplicação de novo para restaurar
   os dados de exemplo, já que o H2 é em memória.
 - Respostas de erro vêm em JSON com `timestamp`, `status`, `erro` e `mensagem`.

@@ -1,0 +1,27 @@
+meta {
+  name: Atualizar gerente de projeto
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Ana Souza",
+    "email": "ana.souza@empresa.com",
+    "portfolio": "Portfólio Digital atualizado"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Atualiza os dados do gerente de projeto indicado pela variável gerenteProjetoId.
+}

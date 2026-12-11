@@ -1,0 +1,19 @@
+meta {
+  name: Excluir gerente de projeto
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Exclui o gerente de projeto. Use um gerente sem projetos vinculados; a chave estrangeira impede excluir gerentes associados a projetos.
+}

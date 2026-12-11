@@ -71,13 +71,47 @@ public class GerenteProjetoDao {
 				}
 			}
 		} catch (SQLException e) {
-			throw new RegraDeNegocioException("Erro de banco de dados: " + e.getMessage());
+			throw traduzir(e);
 		}
 		return obter(gp.getId());
 	}
 
+	public GerenteProjeto atualizar(int id, GerenteProjeto gp) {
+		validar(gp);
+		String sql = "UPDATE GerenteProjeto SET NOME = ?, EMAIL = ?, PORTFOLIO = ? WHERE ID = ?";
+		try (Connection con = conexao();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setString(1, gp.getNome().trim());
+			ps.setString(2, gp.getEmail());
+			ps.setString(3, gp.getPortfolio());
+			ps.setInt(4, id);
+			if (ps.executeUpdate() == 0) {
+				throw new RecursoNaoEncontradoException("Gerente de projeto com id " + id + " não encontrado.");
+			}
+		} catch (SQLException e) {
+			throw traduzir(e);
+		}
+		return obter(id);
+	}
+
+	public void excluir(int id) {
+		String sql = "DELETE FROM GerenteProjeto WHERE ID = ?";
+		try (Connection con = conexao();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setInt(1, id);
+			if (ps.executeUpdate() == 0) {
+				throw new RecursoNaoEncontradoException("Gerente de projeto com id " + id + " não encontrado.");
+			}
+		} catch (SQLException e) {
+			throw traduzir(e);
+		}
+	}
+
 	private void validar(GerenteProjeto gp) {
-		if (gp == null || gp.getNome() == null || gp.getNome().isBlank()) {
+		if (gp == null) {
+			throw new RegraDeNegocioException("Gerente de projeto não informado.");
+		}
+		if (gp.getNome() == null || gp.getNome().isBlank()) {
 			throw new RegraDeNegocioException("Nome do gerente de projeto é obrigatório.");
 		}
 	}
@@ -92,5 +126,13 @@ public class GerenteProjetoDao {
 
 	private Connection conexao() throws SQLException {
 		return jdbcTemplate.getDataSource().getConnection();
+	}
+
+	private RegraDeNegocioException traduzir(SQLException e) {
+		if (e.getSQLState() != null && e.getSQLState().startsWith("23")) {
+			return new RegraDeNegocioException(
+					"Gerente de projeto vinculado a projetos e não pode ser excluído. Detalhe: " + e.getMessage());
+		}
+		return new RegraDeNegocioException("Erro de banco de dados: " + e.getMessage());
 	}
 }

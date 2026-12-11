@@ -680,6 +680,87 @@
               }
             }
           }
+        },
+        {
+          "name": "Atualizar gerente de projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gerente-projeto",
+                "{{gerenteProjetoId}}"
+              ]
+            },
+            "description": "Atualiza o gerente de projeto indicado pela variável gerenteProjetoId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Souza\",\n  \"email\": \"ana.souza@empresa.com\",\n  \"portfolio\": \"Portfólio Digital atualizado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir gerente de projeto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gerente-projeto",
+                "{{gerenteProjetoId}}"
+              ]
+            },
+            "description": "Exclui um gerente de projeto sem projetos vinculados. Para sucesso, ajuste gerenteProjetoId para o id de um gerente criado pela requisição Incluir."
+          }
         }
       ]
     }

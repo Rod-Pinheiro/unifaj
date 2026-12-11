@@ -54,8 +54,16 @@ Na inicialização, `schema.sql` cria as tabelas e `data.sql` carrega dados de e
 
 ### Gerentes de projeto
 
-`GET /gerente-projeto`, `GET /gerente-projeto/{id}` e `POST /gerente-projeto` — usado
-para popular os formulários da interface.
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `GET` | `/gerente-projeto` | lista todos |
+| `GET` | `/gerente-projeto/{id}` | busca por id |
+| `POST` | `/gerente-projeto` | cadastra |
+| `PUT` | `/gerente-projeto/{id}` | atualiza |
+| `DELETE` | `/gerente-projeto/{id}` | exclui |
+
+O endpoint de listagem também alimenta os formulários da interface. Um gerente vinculado
+a projetos não pode ser excluído, por causa da chave estrangeira.
 
 Respostas de erro vêm em JSON com `timestamp`, `status`, `erro` e `mensagem`: `400` para
 dados inválidos ou violação de integridade e `404` para registro inexistente.
