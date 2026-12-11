@@ -40,6 +40,13 @@ Para rodar tudo de uma vez, execute a coleção na ordem das pastas (Projeto, Ge
 funcional, Gerente de projeto): assim cada **Excluir** apaga o registro que o **Incluir**
 acabou de criar e a sequência fecha 201 → 200 → 204 sem depender dos ids de exemplo.
 
+Também dá para rodar sem abrir o Bruno, pelo CLI oficial:
+
+```bash
+cd bruno
+npx @usebruno/cli run . -r --env Local
+```
+
 ## Requisições
 
 ### Projeto

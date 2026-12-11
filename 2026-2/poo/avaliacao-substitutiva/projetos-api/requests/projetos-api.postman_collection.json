@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "projetos-api",
-    "description": "Requisições da API de projetos (Spring Boot + H2).\n\nVariáveis da coleção: baseUrl (http://localhost:8080), projetoId, gerenteFuncionalId e gerenteProjetoId.\n\nA API responde 200, 201 e 204 no caminho normal, 400 para dados inválidos ou vínculo existente e 404 para id inexistente. Os erros vêm em JSON com timestamp, status, erro e mensagem.",
+    "description": "Requisições da API de projetos (Spring Boot + H2).\n\nVariáveis da coleção: baseUrl (http://localhost:8080), projetoId, gerenteFuncionalId e gerenteProjetoId.\n\nA API responde 200, 201 e 204 no caminho normal, 400 para dados inválidos ou vínculo existente e 404 para id inexistente. Os erros vêm em JSON com timestamp, status, erro e mensagem.\n\nAs requisições Incluir guardam o id do registro criado em projetoId, gerenteFuncionalId e gerenteProjetoId: rodando a coleção na ordem das pastas, cada Excluir apaga o registro novo e a sequência fecha 201 → 200 → 204.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
