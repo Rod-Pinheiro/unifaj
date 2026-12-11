@@ -103,7 +103,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('projetoId', pm.response.json().id);"
                 ]
               }
             }
@@ -130,7 +131,7 @@
                 "projeto"
               ]
             },
-            "description": "Cadastra um projeto e devolve o registro criado, com o id gerado.",
+            "description": "Cadastra um projeto e devolve o registro criado, com o id gerado. O id devolvido fica guardado em {{projetoId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nome\": \"Sistema de RH\",\n  \"gp\": {\n    \"id\": 1\n  },\n  \"gf\": {\n    \"id\": 2\n  },\n  \"dataInicio\": \"2026-07-01\",\n  \"estado\": \"NAO_INICIADO\"\n}",
@@ -438,7 +439,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('gerenteFuncionalId', pm.response.json().id);"
                 ]
               }
             }
@@ -465,7 +467,7 @@
                 "gerente-funcional"
               ]
             },
-            "description": "Cadastra um gerente funcional vinculado a um setor existente.",
+            "description": "Cadastra um gerente funcional vinculado a um setor existente. O id devolvido fica guardado em {{gerenteFuncionalId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nome\": \"Paula Mendes\",\n  \"email\": \"paula.mendes@empresa.com\",\n  \"cargo\": \"Gerente de Produto\",\n  \"setor\": {\n    \"id\": 3\n  }\n}",
@@ -557,7 +559,7 @@
                 "{{gerenteFuncionalId}}"
               ]
             },
-            "description": "Exclui o gerente funcional e responde 204. Os gerentes de exemplo têm projetos vinculados: para ver o 204, envie primeiro a requisição Incluir e use o id devolvido; com os ids de exemplo a resposta é 400."
+            "description": "Exclui o gerente funcional e responde 204. Os gerentes de exemplo têm projetos vinculados (400): envie antes a requisição Incluir, que guarda o id do registro novo em {{gerenteFuncionalId}}."
           }
         }
       ]
@@ -642,7 +644,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('gerenteProjetoId', pm.response.json().id);"
                 ]
               }
             }
@@ -669,7 +672,7 @@
                 "gerente-projeto"
               ]
             },
-            "description": "Cadastra um gerente de projeto com o portfólio informado.",
+            "description": "Cadastra um gerente de projeto com o portfólio informado. O id devolvido fica guardado em {{gerenteProjetoId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nome\": \"Renata Alves\",\n  \"email\": \"renata.alves@empresa.com\",\n  \"portfolio\": \"Portfólio de Dados\"\n}",
@@ -759,7 +762,7 @@
                 "{{gerenteProjetoId}}"
               ]
             },
-            "description": "Exclui um gerente de projeto sem projetos vinculados. Para sucesso, ajuste gerenteProjetoId para o id de um gerente criado pela requisição Incluir."
+            "description": "Exclui o gerente de projeto e responde 204. Os gerentes de exemplo têm projetos vinculados (400): envie antes o Incluir, que guarda o id novo em {{gerenteProjetoId}}."
           }
         }
       ]

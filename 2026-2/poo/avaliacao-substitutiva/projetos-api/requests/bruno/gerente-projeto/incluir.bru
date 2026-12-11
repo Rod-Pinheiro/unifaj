@@ -18,10 +18,15 @@ body:json {
   }
 }
 
+script:post-response {
+  bru.setVar("gerenteProjetoId", res.body.id);
+}
+
 assert {
   res.status: eq 201
 }
 
 docs {
   Cadastra um gerente de projeto com o portfolio informado.
+  O id devolvido fica guardado em gerenteProjetoId.
 }

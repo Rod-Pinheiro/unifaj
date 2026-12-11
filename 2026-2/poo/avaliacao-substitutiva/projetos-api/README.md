@@ -127,7 +127,8 @@ rm Projetos.csv
 ./mvnw test
 ```
 
-São 14 testes: serviço de CSV, DAO de projeto, controller REST e carregamento do contexto.
+São 20 testes: serviço de CSV, DAOs de projeto e de gerente de projeto, controller REST e
+carregamento do contexto.
 
 ## Estrutura
 

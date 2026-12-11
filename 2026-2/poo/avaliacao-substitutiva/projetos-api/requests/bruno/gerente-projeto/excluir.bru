@@ -15,5 +15,7 @@ assert {
 }
 
 docs {
-  Exclui o gerente de projeto. Use um gerente sem projetos vinculados; a chave estrangeira impede excluir gerentes associados a projetos.
+  Exclui o gerente de projeto e responde 204. Os gerentes de exemplo tem projetos
+  vinculados (resposta 400): rode antes o Incluir, que guarda o id novo em
+  gerenteProjetoId.
 }

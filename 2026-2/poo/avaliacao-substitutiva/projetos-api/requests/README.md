@@ -32,6 +32,13 @@ Pasta com as chamadas REST da API para disparar em um cliente HTTP, em dois form
    de status esperado, então o resultado aparece verde quando a API responde como esperado.
 
 Os valores padrão apontam para os registros criados por `data.sql` na subida da aplicação.
+As requisições **Incluir** guardam o id do registro criado nessas variáveis, então as
+requisições seguintes (atualizar, alterar estado, excluir) passam a apontar para o registro
+novo.
+
+Para rodar tudo de uma vez, execute a coleção na ordem das pastas (Projeto, Gerente
+funcional, Gerente de projeto): assim cada **Excluir** apaga o registro que o **Incluir**
+acabou de criar e a sequência fecha 201 → 200 → 204 sem depender dos ids de exemplo.
 
 ## Requisições
 
@@ -73,13 +80,10 @@ Os valores padrão apontam para os registros criados por `data.sql` na subida da
 - Os corpos de exemplo seguem o formato aceito pela API: `gp` e `gf` referenciam gerentes
   por `id`, `dataInicio` usa `AAAA-MM-DD` e `estado` aceita `NAO_INICIADO`, `ATIVO`,
   `CANCELADO` ou `FINALIZADO`.
-- Para excluir um gerente funcional, envie primeiro a requisição **Incluir** e use o id
-  devolvido em `gerenteFuncionalId`: os gerentes de exemplo têm projetos vinculados e a
-  exclusão é bloqueada pela chave estrangeira (resposta 400).
-- Para excluir um gerente de projeto, use um gerente sem projetos vinculados; os gerentes
-  de exemplo são referenciados pelos projetos e a exclusão é bloqueada pela chave estrangeira
-  (resposta 400). Após **Incluir**, atualize `gerenteProjetoId` com o id retornado antes de
-  enviar **Excluir**.
+- Os gerentes de exemplo (funcional e de projeto) têm projetos vinculados, então excluir
+  um deles responde 400 por causa da chave estrangeira. Na execução completa da coleção isso
+  não acontece: o **Incluir** guarda o id do registro novo e o **Excluir** apaga esse registro.
+  Se você enviar o **Excluir** isolado, antes do **Incluir**, a resposta é 400.
 - **Excluir projeto** apaga o registro de verdade; suba a aplicação de novo para restaurar
   os dados de exemplo, já que o H2 é em memória.
 - Respostas de erro vêm em JSON com `timestamp`, `status`, `erro` e `mensagem`.
