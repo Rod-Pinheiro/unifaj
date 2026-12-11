@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "projetos-api",
-    "description": "Requisições da API de projetos (Spring Boot + H2).\n\nVariáveis da coleção: baseUrl (http://localhost:8080), projetoId, gerenteFuncionalId e gerenteProjetoId.\n\nA API responde 200, 201 e 204 no caminho normal, 400 para dados inválidos ou vínculo existente e 404 para id inexistente. Os erros vêm em JSON com timestamp, status, erro e mensagem.\n\nAs requisições Incluir guardam o id do registro criado em projetoId, gerenteFuncionalId e gerenteProjetoId: rodando a coleção na ordem das pastas, cada Excluir apaga o registro novo e a sequência fecha 201 → 200 → 204.",
+    "description": "Requisições da API de projetos (Spring Boot + H2).\n\nVariáveis da coleção: baseUrl (http://localhost:8080), projetoId, gerenteFuncionalId e gerenteProjetoId.\n\nA API responde 200, 201 e 204 no caminho normal, 400 para dados inválidos ou vínculo existente e 404 para id inexistente. Os erros vêm em JSON com timestamp, status, erro e mensagem.\n\nAs requisições Incluir guardam o id do registro criado em projetoNovoId, gerenteFuncionalNovoId e gerenteProjetoNovoId, que é o alvo dos Excluir: rodando a coleção na ordem das pastas, a sequência fecha 201 → 200 → 204 sem tocar nos registros de exemplo. projetoId, gerenteFuncionalId e gerenteProjetoId nunca são alterados.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -104,7 +104,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('projetoId', pm.response.json().id);"
+                  "pm.collectionVariables.set('projetoNovoId', pm.response.json().id);"
                 ]
               }
             }
@@ -131,7 +131,7 @@
                 "projeto"
               ]
             },
-            "description": "Cadastra um projeto e devolve o registro criado, com o id gerado. O id devolvido fica guardado em {{projetoId}}.",
+            "description": "Cadastra um projeto e devolve o registro criado, com o id gerado. O id devolvido fica guardado em {{projetoNovoId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nome\": \"Sistema de RH\",\n  \"gp\": {\n    \"id\": 1\n  },\n  \"gf\": {\n    \"id\": 2\n  },\n  \"dataInicio\": \"2026-07-01\",\n  \"estado\": \"NAO_INICIADO\"\n}",
@@ -262,14 +262,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/projeto/{{projetoId}}",
+              "raw": "{{baseUrl}}/projeto/{{projetoNovoId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "",
                 "projeto",
-                "{{projetoId}}"
+                "{{projetoNovoId}}"
               ]
             },
             "description": "Exclui o projeto e responde 204 sem corpo."
@@ -440,7 +439,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('gerenteFuncionalId', pm.response.json().id);"
+                  "pm.collectionVariables.set('gerenteFuncionalNovoId', pm.response.json().id);"
                 ]
               }
             }
@@ -467,7 +466,7 @@
                 "gerente-funcional"
               ]
             },
-            "description": "Cadastra um gerente funcional vinculado a um setor existente. O id devolvido fica guardado em {{gerenteFuncionalId}}.",
+            "description": "Cadastra um gerente funcional vinculado a um setor existente. O id devolvido fica guardado em {{gerenteFuncionalNovoId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nome\": \"Paula Mendes\",\n  \"email\": \"paula.mendes@empresa.com\",\n  \"cargo\": \"Gerente de Produto\",\n  \"setor\": {\n    \"id\": 3\n  }\n}",
@@ -549,17 +548,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/gerente-funcional/{{gerenteFuncionalId}}",
+              "raw": "{{baseUrl}}/gerente-funcional/{{gerenteFuncionalNovoId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "",
                 "gerente-funcional",
-                "{{gerenteFuncionalId}}"
+                "{{gerenteFuncionalNovoId}}"
               ]
             },
-            "description": "Exclui o gerente funcional e responde 204. Os gerentes de exemplo têm projetos vinculados (400): envie antes a requisição Incluir, que guarda o id do registro novo em {{gerenteFuncionalId}}."
+            "description": "Exclui o gerente funcional e responde 204. Os gerentes de exemplo têm projetos vinculados (400): envie antes a requisição Incluir, que guarda o id do registro novo em {{gerenteFuncionalNovoId}}."
           }
         }
       ]
@@ -645,7 +643,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('gerenteProjetoId', pm.response.json().id);"
+                  "pm.collectionVariables.set('gerenteProjetoNovoId', pm.response.json().id);"
                 ]
               }
             }
@@ -672,7 +670,7 @@
                 "gerente-projeto"
               ]
             },
-            "description": "Cadastra um gerente de projeto com o portfólio informado. O id devolvido fica guardado em {{gerenteProjetoId}}.",
+            "description": "Cadastra um gerente de projeto com o portfólio informado. O id devolvido fica guardado em {{gerenteProjetoNovoId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nome\": \"Renata Alves\",\n  \"email\": \"renata.alves@empresa.com\",\n  \"portfolio\": \"Portfólio de Dados\"\n}",
@@ -753,16 +751,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}",
+              "raw": "{{baseUrl}}/gerente-projeto/{{gerenteProjetoNovoId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "gerente-projeto",
-                "{{gerenteProjetoId}}"
+                "{{gerenteProjetoNovoId}}"
               ]
             },
-            "description": "Exclui o gerente de projeto e responde 204. Os gerentes de exemplo têm projetos vinculados (400): envie antes o Incluir, que guarda o id novo em {{gerenteProjetoId}}."
+            "description": "Exclui o gerente de projeto e responde 204. Os gerentes de exemplo têm projetos vinculados (400): envie antes o Incluir, que guarda o id novo em {{gerenteProjetoNovoId}}."
           }
         }
       ]

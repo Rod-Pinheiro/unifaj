@@ -5,7 +5,7 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/gerente-projeto/{{gerenteProjetoId}}
+  url: {{baseUrl}}/gerente-projeto/{{gerenteProjetoNovoId}}
   body: none
   auth: none
 }
@@ -17,5 +17,5 @@ assert {
 docs {
   Exclui o gerente de projeto e responde 204. Os gerentes de exemplo tem projetos
   vinculados (resposta 400): rode antes o Incluir, que guarda o id novo em
-  gerenteProjetoId.
+  gerenteProjetoNovoId.
 }

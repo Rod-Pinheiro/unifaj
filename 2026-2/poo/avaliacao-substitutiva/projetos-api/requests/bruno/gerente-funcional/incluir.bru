@@ -20,7 +20,7 @@ body:json {
 }
 
 script:post-response {
-  bru.setVar("gerenteFuncionalId", res.body.id);
+  bru.setVar("gerenteFuncionalNovoId", res.body.id);
 }
 
 assert {
@@ -29,5 +29,5 @@ assert {
 
 docs {
   Cadastra um gerente funcional vinculado a um setor existente.
-  O id devolvido fica guardado em gerenteFuncionalId.
+  O id devolvido fica guardado em gerenteFuncionalNovoId.
 }

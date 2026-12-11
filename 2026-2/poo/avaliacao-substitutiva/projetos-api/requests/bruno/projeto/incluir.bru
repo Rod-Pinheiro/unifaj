@@ -21,7 +21,7 @@ body:json {
 }
 
 script:post-response {
-  bru.setVar("projetoId", res.body.id);
+  bru.setVar("projetoNovoId", res.body.id);
 }
 
 assert {
@@ -30,5 +30,6 @@ assert {
 
 docs {
   Cadastra um projeto e devolve o registro criado com o id gerado.
-  O id devolvido fica guardado em projetoId, usado pelas requisicoes seguintes.
+  O id devolvido fica guardado em projetoNovoId, usado pelas requisicoes Atualizar,
+  Alterar estado e Excluir.
 }

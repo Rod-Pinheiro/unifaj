@@ -24,21 +24,28 @@ Pasta com as chamadas REST da API para disparar em um cliente HTTP, em dois form
    | Variável | Valor padrão | Uso |
    |---|---|---|
    | `baseUrl` | `http://localhost:8080` | endereço da API |
-   | `projetoId` | `1` | id nas chamadas de projeto |
-   | `gerenteFuncionalId` | `1` | id nas chamadas de gerente funcional |
-   | `gerenteProjetoId` | `1` | id nas chamadas de gerente de projeto |
+   | `projetoId` | `1` | projeto de exemplo (listar, obter, atualizar, alterar estado) |
+   | `gerenteFuncionalId` | `1` | gerente funcional de exemplo |
+   | `gerenteProjetoId` | `1` | gerente de projeto de exemplo |
+   | `projetoNovoId` | — | definida pelo **Incluir projeto**, usada pelo **Excluir projeto** |
+   | `gerenteFuncionalNovoId` | — | definida pelo **Incluir gerente funcional** |
+   | `gerenteProjetoNovoId` | — | definida pelo **Incluir gerente de projeto** |
 
 4. Abra a requisição e clique em **Send** (ou `Ctrl+Enter`). Cada requisição tem um teste
    de status esperado, então o resultado aparece verde quando a API responde como esperado.
 
-Os valores padrão apontam para os registros criados por `data.sql` na subida da aplicação.
-As requisições **Incluir** guardam o id do registro criado nessas variáveis, então as
-requisições seguintes (atualizar, alterar estado, excluir) passam a apontar para o registro
-novo.
+Os três primeiros ids apontam para os registros criados por `data.sql` na subida da
+aplicação e **nunca são alterados** — por isso listar, obter, atualizar e alterar estado
+funcionam em qualquer execução, mesmo depois de reiniciar o servidor.
+
+As requisições **Incluir** criam um registro novo e guardam o id devolvido em
+`projetoNovoId` (ou `gerenteFuncionalNovoId`, `gerenteProjetoNovoId`). O **Excluir** usa
+esse id, então apaga o registro recém-criado e não os de exemplo.
 
 Para rodar tudo de uma vez, execute a coleção na ordem das pastas (Projeto, Gerente
-funcional, Gerente de projeto): assim cada **Excluir** apaga o registro que o **Incluir**
-acabou de criar e a sequência fecha 201 → 200 → 204 sem depender dos ids de exemplo.
+funcional, Gerente de projeto): o **Incluir** roda antes do **Excluir** e a sequência fecha
+201 → 200 → 204. Se você mandar só o **Excluir**, sem o **Incluir** ter rodado, a variável
+`...NovoId` está vazia e a requisição falha.
 
 Também dá para rodar sem abrir o Bruno, pelo CLI oficial:
 
@@ -58,7 +65,7 @@ npx @usebruno/cli run . -r --env Local
 | Incluir projeto | `POST` | `/projeto` | 201 |
 | Atualizar projeto | `PUT` | `/projeto/{{projetoId}}` | 200 |
 | Alterar estado do projeto | `PATCH` | `/projeto/{{projetoId}}/estado` | 200 |
-| Excluir projeto | `DELETE` | `/projeto/{{projetoId}}` | 204 |
+| Excluir projeto | `DELETE` | `/projeto/{{projetoNovoId}}` | 204 |
 | Erro de validação | `POST` | `/projeto` | 400 |
 | Projeto inexistente | `GET` | `/projeto/999` | 404 |
 
@@ -70,7 +77,7 @@ npx @usebruno/cli run . -r --env Local
 | Obter gerente funcional | `GET` | `/gerente-funcional/{{gerenteFuncionalId}}` | 200 |
 | Incluir gerente funcional | `POST` | `/gerente-funcional` | 201 |
 | Atualizar gerente funcional | `PUT` | `/gerente-funcional/{{gerenteFuncionalId}}` | 200 |
-| Excluir gerente funcional | `DELETE` | `/gerente-funcional/{{gerenteFuncionalId}}` | 204 |
+| Excluir gerente funcional | `DELETE` | `/gerente-funcional/{{gerenteFuncionalNovoId}}` | 204 |
 
 ### Gerente de projeto
 
@@ -80,7 +87,7 @@ npx @usebruno/cli run . -r --env Local
 | Obter gerente de projeto | `GET` | `/gerente-projeto/{{gerenteProjetoId}}` | 200 |
 | Incluir gerente de projeto | `POST` | `/gerente-projeto` | 201 |
 | Atualizar gerente de projeto | `PUT` | `/gerente-projeto/{{gerenteProjetoId}}` | 200 |
-| Excluir gerente de projeto | `DELETE` | `/gerente-projeto/{{gerenteProjetoId}}` | 204 |
+| Excluir gerente de projeto | `DELETE` | `/gerente-projeto/{{gerenteProjetoNovoId}}` | 204 |
 
 ## Observações
 
@@ -88,9 +95,8 @@ npx @usebruno/cli run . -r --env Local
   por `id`, `dataInicio` usa `AAAA-MM-DD` e `estado` aceita `NAO_INICIADO`, `ATIVO`,
   `CANCELADO` ou `FINALIZADO`.
 - Os gerentes de exemplo (funcional e de projeto) têm projetos vinculados, então excluir
-  um deles responde 400 por causa da chave estrangeira. Na execução completa da coleção isso
-  não acontece: o **Incluir** guarda o id do registro novo e o **Excluir** apaga esse registro.
-  Se você enviar o **Excluir** isolado, antes do **Incluir**, a resposta é 400.
+  um deles responde 400 por causa da chave estrangeira. Por isso o **Excluir** aponta para o
+  registro criado pelo **Incluir**, e não para os de exemplo.
 - **Excluir projeto** apaga o registro de verdade; suba a aplicação de novo para restaurar
   os dados de exemplo, já que o H2 é em memória.
 - Respostas de erro vêm em JSON com `timestamp`, `status`, `erro` e `mensagem`.
